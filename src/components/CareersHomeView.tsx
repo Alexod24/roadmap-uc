@@ -39,7 +39,7 @@ interface CareersHomeViewProps {
   onOpenExams?: () => void;
 }
 
-const STORAGE_KEY = 'roadmap_uc_professors_tierlist_v3';
+const STORAGE_KEY = 'roadmap_uc_professors_tierlist_v5';
 
 const TIER_ORDER: Record<ProfessorTier, number> = { S: 0, A: 1, B: 2, C: 3 };
 
@@ -75,27 +75,26 @@ const ProfessorAvatar: React.FC<{
   sizeClass?: string;
   highlight?: boolean;
 }> = ({ prof, sizeClass = 'w-14 h-14', highlight = false }) => {
-  const [imgFailed, setImgFailed] = useState(false);
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const src =
+    !prof.avatarUrl || failedUrl === prof.avatarUrl
+      ? '/default-avatar.svg'
+      : prof.avatarUrl;
 
   return (
     <div
-      className={`${sizeClass} rounded-full overflow-hidden flex items-center justify-center shrink-0 border transition-transform ${
-        highlight
-          ? 'border-emerald-200/40 ring-4 ring-emerald-200/10'
-          : 'border-white/[0.14]'
-      } bg-[#141714]`}
+      className={`${sizeClass} rounded-full overflow-hidden flex items-center justify-center shrink-0 border transition-transform ${highlight
+        ? 'border-emerald-200/40 ring-4 ring-emerald-200/10'
+        : 'border-white/[0.14]'
+        } bg-[#141714]`}
     >
-      {!imgFailed && prof.avatarUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={prof.avatarUrl}
-          alt={prof.full_name}
-          onError={() => setImgFailed(true)}
-          className="w-full h-full object-cover"
-        />
-      ) : (
-        <span className="text-sm font-semibold text-zinc-200">{prof.initials}</span>
-      )}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={prof.full_name}
+        onError={() => setFailedUrl(prof.avatarUrl)}
+        className="w-full h-full object-cover"
+      />
     </div>
   );
 };
@@ -128,9 +127,8 @@ const RevealOnScroll: React.FC<{
     <div
       ref={ref}
       style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-all duration-700 ease-out ${
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-7'
-      } ${className}`}
+      className={`transition-all duration-700 ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-7'
+        } ${className}`}
     >
       {children}
     </div>
@@ -148,6 +146,9 @@ interface HeroSlide {
   subtitle: string;
   ctaLabel: string;
   action: 'docentes' | 'roadmaps' | 'examenes' | 'directory';
+  secondaryCtaLabel: string;
+  secondaryAction: 'rate' | 'upload' | 'directory';
+  comingSoon?: boolean;
 }
 
 const HERO_SLIDES: HeroSlide[] = [
@@ -160,48 +161,58 @@ const HERO_SLIDES: HeroSlide[] = [
     line2Italic: 'de docentes',
     line2Suffix: ' de la UC',
     subtitle:
-      'Reseñas reales de estudiantes: nivel de dificultad, si permite plagio o no, consejos clave y su puesto en el Tier List.',
+      'Reseñas reales de estudiantes: nivel de dificultad, nivel de exigencia y flexibilidad en evaluaciones, consejos clave y su puesto en el Tier List.',
     ctaLabel: 'Explorar Docentes',
     action: 'docentes',
+    secondaryCtaLabel: 'Calificar un Docente',
+    secondaryAction: 'rate',
   },
   {
     id: 'rutas',
-    pill: 'Rutas Académicas · UC',
+    pill: 'Rutas de Estudio · Próximamente',
     tabLabel: 'Rutas de Estudio',
-    line1Prefix: 'Tenemos ',
+    line1Prefix: 'Muy pronto ',
     line1Italic: 'todas las',
     line2Italic: 'rutas de estudios',
     line2Suffix: ' paso a paso',
     subtitle:
       'Mallas curriculares completas, primeros principios y árboles de aprendizaje para dominar cada ciclo de tu carrera.',
-    ctaLabel: 'Ver Roadmaps',
+    ctaLabel: 'Próximamente',
     action: 'roadmaps',
+    secondaryCtaLabel: 'Explorar Docentes',
+    secondaryAction: 'directory',
+    comingSoon: true,
   },
   {
     id: 'examenes',
-    pill: 'Exámenes & Balotarios · UC',
+    pill: 'Exámenes & Balotarios · Próximamente',
     tabLabel: 'Exámenes',
-    line1Prefix: 'Prepárate con ',
+    line1Prefix: 'Muy pronto ',
     line1Italic: 'exámenes',
     line2Italic: 'y balotarios',
     line2Suffix: ' reales',
     subtitle:
-      'Accede a consolidados C1, parciales EP, C2 y finales EF compartidos por estudiantes de ciclos anteriores.',
-    ctaLabel: 'Ir a Exámenes',
+      'Consolidados C1, parciales EP, C2 y finales EF compartidos por estudiantes de ciclos anteriores.',
+    ctaLabel: 'Próximamente',
     action: 'examenes',
+    secondaryCtaLabel: 'Explorar Docentes',
+    secondaryAction: 'directory',
+    comingSoon: true,
   },
   {
     id: 'ecosistema',
     pill: 'Ecosistema Estudiantil · UC',
     tabLabel: 'Todo Roadmap UC',
     line1Prefix: 'Todo lo que ',
-    line1Italic: 'necesitas',
-    line2Italic: 'para aprobar',
-    line2Suffix: ' en la UC',
+    line1Italic: 'necesitas ',
+    line2Italic: 'para aprobar ',
+    line2Suffix: 'en la UC',
     subtitle:
-      'Docentes calificados, rutas de estudio interactivas, tutor inteligente y directorio completo en un solo lugar.',
-    ctaLabel: 'Abrir Directorio',
+      'Por ahora nuestro enfoque está 100% en reseñas y Tier List de docentes; pronto sumaremos rutas de estudio y exámenes.',
+    ctaLabel: 'Explorar Plataforma',
     action: 'directory',
+    secondaryCtaLabel: 'Subir Material',
+    secondaryAction: 'upload',
   },
 ];
 
@@ -487,21 +498,19 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
                 setViewMode('landing');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                viewMode === 'landing'
-                  ? 'bg-white/[0.1] text-white'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${viewMode === 'landing'
+                ? 'bg-white/[0.1] text-white'
+                : 'text-zinc-400 hover:text-white'
+                }`}
             >
               Inicio
             </button>
             <button
               onClick={() => goToDirectory()}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                viewMode === 'directory'
-                  ? 'bg-white/[0.1] text-white'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${viewMode === 'directory'
+                ? 'bg-white/[0.1] text-white'
+                : 'text-zinc-400 hover:text-white'
+                }`}
             >
               Directorio &amp; Filtros
             </button>
@@ -586,7 +595,12 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
               className="animate-hero-slide flex flex-col items-center max-w-3xl mx-auto"
             >
               <div className="inline-flex items-center gap-2 rounded-full bg-white/[0.05] border border-white/[0.1] px-4 py-1.5 text-[11px] font-medium text-zinc-300 mb-7">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${HERO_SLIDES[heroSlide].comingSoon
+                    ? 'bg-amber-300'
+                    : 'bg-emerald-300 animate-pulse'
+                    }`}
+                />
                 <span>{HERO_SLIDES[heroSlide].pill}</span>
               </div>
 
@@ -608,28 +622,36 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
 
               {/* Hero Primary Action + Slide Switcher */}
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <button
-                  onClick={() => {
-                    const action = HERO_SLIDES[heroSlide].action;
-                    if (action === 'docentes') scrollToSection('docentes-destacados');
-                    else if (action === 'roadmaps')
-                      onSelectCourse('ing-sistemas', 'matematica-discreta-2');
-                    else if (action === 'examenes' && onOpenExams) onOpenExams();
-                    else goToDirectory();
-                  }}
-                  className="inline-flex items-center gap-2.5 pl-5 pr-2 py-2 rounded-full bg-white text-zinc-950 hover:bg-zinc-200 text-xs font-semibold transition-all cursor-pointer group shadow-lg"
-                >
-                  <span>{HERO_SLIDES[heroSlide].ctaLabel}</span>
-                  <span className="w-6 h-6 rounded-full bg-zinc-950 text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5">
-                    <ArrowRight className="w-3.5 h-3.5" />
+                {HERO_SLIDES[heroSlide].comingSoon ? (
+                  <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-300/10 border border-amber-200/25 text-xs font-medium text-amber-200">
+                    <span>Próximamente disponible</span>
                   </span>
-                </button>
+                ) : (
+                  <button
+                    onClick={() => {
+                      const action = HERO_SLIDES[heroSlide].action;
+                      if (action === 'docentes') scrollToSection('docentes-destacados');
+                      else goToDirectory();
+                    }}
+                    className="inline-flex items-center gap-2.5 pl-5 pr-2 py-2 rounded-full bg-white text-zinc-950 hover:bg-zinc-200 text-xs font-semibold transition-all cursor-pointer group shadow-lg"
+                  >
+                    <span>{HERO_SLIDES[heroSlide].ctaLabel}</span>
+                    <span className="w-6 h-6 rounded-full bg-zinc-950 text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </button>
+                )}
 
                 <button
-                  onClick={() => goToDirectory()}
+                  onClick={() => {
+                    const sec = HERO_SLIDES[heroSlide].secondaryAction;
+                    if (sec === 'rate') openProfessorModal(carouselPool[safeIndex], true);
+                    else if (sec === 'upload' && onOpenExams) onOpenExams();
+                    else goToDirectory();
+                  }}
                   className="px-5 py-2.5 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.1] text-xs font-medium text-zinc-300 hover:text-white transition-all cursor-pointer"
                 >
-                  Ver Directorio
+                  {HERO_SLIDES[heroSlide].secondaryCtaLabel}
                 </button>
               </div>
             </div>
@@ -642,13 +664,17 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
                   <button
                     key={slide.id}
                     onClick={() => setHeroSlide(idx)}
-                    className={`px-3.5 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer ${
-                      isActive
-                        ? 'bg-white/[0.12] text-white shadow-sm'
-                        : 'text-zinc-500 hover:text-zinc-300'
-                    }`}
+                    className={`px-3.5 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer inline-flex items-center gap-1.5 ${isActive
+                      ? 'bg-white/[0.12] text-white shadow-sm'
+                      : 'text-zinc-500 hover:text-zinc-300'
+                      }`}
                   >
-                    {slide.tabLabel}
+                    <span>{slide.tabLabel}</span>
+                    {slide.comingSoon && (
+                      <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-amber-300/15 text-amber-200 border border-amber-200/25">
+                        Pronto
+                      </span>
+                    )}
                   </button>
                 );
               })}
@@ -666,264 +692,266 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
 
           {/* Featured 3-Card Professor Carousel */}
           <RevealOnScroll>
-          <section id="docentes-destacados" className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-16">
-            <div className="relative flex items-center justify-center">
-              <button
-                onClick={() =>
-                  setActiveIndex(
-                    (prev) => (prev - 1 + carouselPool.length) % carouselPool.length
-                  )
-                }
-                aria-label="Docente anterior"
-                className="hidden md:flex absolute -left-3 z-20 w-8 h-8 rounded-full bg-[#121512] border border-white/[0.12] items-center justify-center text-zinc-300 hover:text-white hover:border-white/25 transition-all cursor-pointer shadow-lg"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-              </button>
+            <section id="docentes-destacados" className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-16">
+              <div className="relative flex items-center justify-center">
+                <button
+                  onClick={() =>
+                    setActiveIndex(
+                      (prev) => (prev - 1 + carouselPool.length) % carouselPool.length
+                    )
+                  }
+                  aria-label="Docente anterior"
+                  className="hidden md:flex absolute -left-3 z-20 w-8 h-8 rounded-full bg-[#121512] border border-white/[0.12] items-center justify-center text-zinc-300 hover:text-white hover:border-white/25 transition-all cursor-pointer shadow-lg"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                </button>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full items-stretch">
-                {visibleTriplet.map(({ prof, position }) => {
-                  const isCenter = position === 'center';
-                  return (
-                    <div
-                      key={`${prof.id}-${position}`}
-                      onClick={() => openProfessorModal(prof)}
-                      className={`group relative rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 cursor-pointer border ${
-                        isCenter
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full items-stretch">
+                  {visibleTriplet.map(({ prof, position }) => {
+                    const isCenter = position === 'center';
+                    return (
+                      <div
+                        key={`${prof.id}-${position}`}
+                        onClick={() => openProfessorModal(prof)}
+                        className={`group relative rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 cursor-pointer border ${isCenter
                           ? 'bg-[radial-gradient(ellipse_at_center,rgba(130,170,135,0.22)_0%,rgba(14,17,15,0.96)_72%)] border-emerald-200/20 shadow-[0_0_70px_-20px_rgba(130,170,135,0.28)] md:-translate-y-1'
                           : 'bg-[#0d0f0d]/90 border-white/[0.07] hover:border-white/[0.15] opacity-85 hover:opacity-100'
-                      }`}
-                    >
-                      {/* Top Row */}
-                      <div className="flex items-center justify-between mb-5">
-                        <div className="flex items-center gap-1.5">
+                          }`}
+                      >
+                        {/* Top Row */}
+                        <div className="flex items-center justify-between mb-5">
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              title={prof.career}
+                              className="w-6 h-6 rounded-full bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-zinc-400"
+                            >
+                              <GraduationCap className="w-3 h-3" />
+                            </span>
+                            <span
+                              title={prof.campus}
+                              className="w-6 h-6 rounded-full bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-zinc-400"
+                            >
+                              <MapPin className="w-3 h-3" />
+                            </span>
+                            <span className="px-2 h-6 rounded-full bg-white/[0.05] border border-white/[0.08] flex items-center gap-1 text-[10px] text-zinc-300">
+                              <Star className="w-2.5 h-2.5 fill-amber-300 text-amber-300" />
+                              {prof.rating.toFixed(1)}
+                            </span>
+                          </div>
+
                           <span
-                            title={prof.career}
-                            className="w-6 h-6 rounded-full bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-zinc-400"
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${TIER_META[prof.tier].badgeClass
+                              }`}
                           >
-                            <GraduationCap className="w-3 h-3" />
-                          </span>
-                          <span
-                            title={prof.campus}
-                            className="w-6 h-6 rounded-full bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-zinc-400"
-                          >
-                            <MapPin className="w-3 h-3" />
-                          </span>
-                          <span className="px-2 h-6 rounded-full bg-white/[0.05] border border-white/[0.08] flex items-center gap-1 text-[10px] text-zinc-300">
-                            <Star className="w-2.5 h-2.5 fill-amber-300 text-amber-300" />
-                            {prof.rating.toFixed(1)}
+                            Tier {prof.tier}
                           </span>
                         </div>
 
-                        <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
-                            TIER_META[prof.tier].badgeClass
-                          }`}
-                        >
-                          Tier {prof.tier}
-                        </span>
-                      </div>
+                        {/* Center Photo & Info */}
+                        <div className="text-center flex flex-col items-center">
+                          <ProfessorAvatar
+                            prof={prof}
+                            sizeClass="w-16 h-16"
+                            highlight={isCenter}
+                          />
 
-                      {/* Center Photo & Info */}
-                      <div className="text-center flex flex-col items-center">
-                        <ProfessorAvatar
-                          prof={prof}
-                          sizeClass="w-16 h-16"
-                          highlight={isCenter}
-                        />
-
-                        <h2 className="mt-3 text-sm sm:text-base font-medium text-white tracking-tight leading-snug">
-                          {prof.full_name}
-                        </h2>
-                        <span className="text-[11px] text-zinc-500 mt-0.5">
-                          {prof.career} · {prof.seniority === 'nuevo' ? 'Nuevo' : 'Antiguo'}
-                        </span>
-
-                        <p className="mt-3 text-xs text-zinc-400 leading-relaxed line-clamp-3">
-                          {prof.bio}
-                        </p>
-                      </div>
-
-                      {/* Bottom Stat Pills + "Ver más" */}
-                      <div className="mt-5 pt-4 border-t border-white/[0.06] space-y-3">
-                        <div className="flex items-center justify-center gap-1.5 flex-wrap">
-                          <span className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-[10px] text-zinc-300 font-medium">
-                            {prof.difficulty}
+                          <h2 className="mt-3 text-sm sm:text-base font-medium text-white tracking-tight leading-snug">
+                            {prof.full_name}
+                          </h2>
+                          <span className="text-[11px] text-zinc-500 mt-0.5">
+                            {prof.career} · {prof.seniority === 'nuevo' ? 'Nuevo' : 'Antiguo'}
                           </span>
-                          <span
-                            className={`px-2.5 py-1 rounded-md border text-[10px] font-medium ${
-                              prof.allowsPlagiarism
+
+                          <p className="mt-3 text-xs text-zinc-400 leading-relaxed line-clamp-3">
+                            {prof.bio}
+                          </p>
+                        </div>
+
+                        {/* Bottom Stat Pills + "Ver más" */}
+                        <div className="mt-5 pt-4 border-t border-white/[0.06] space-y-3">
+                          <div className="flex items-center justify-center gap-1.5 flex-wrap">
+                            <span className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-[10px] text-zinc-300 font-medium">
+                              {prof.difficulty}
+                            </span>
+                            <span
+                              className={`px-2.5 py-1 rounded-md border text-[10px] font-medium ${prof.allowsPlagiarism
                                 ? 'bg-emerald-300/10 border-emerald-200/20 text-emerald-200'
                                 : 'bg-rose-300/10 border-rose-200/20 text-rose-200'
-                            }`}
-                          >
-                            Plagio: {prof.allowsPlagiarism ? 'Sí' : 'No'}
-                          </span>
-                          <span className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-[10px] text-zinc-300 font-medium">
-                            {prof.reviews.length} Reseñas
-                          </span>
-                        </div>
+                                }`}
+                            >
+                              Plagio: {prof.allowsPlagiarism ? 'Sí' : 'No'}
+                            </span>
+                            <span className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-[10px] text-zinc-300 font-medium">
+                              {prof.reviews.length} Reseñas
+                            </span>
+                          </div>
 
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            goToDirectory(prof.career);
-                          }}
-                          className="w-full py-1.5 rounded-full bg-white/[0.05] hover:bg-white text-zinc-200 hover:text-zinc-950 border border-white/[0.1] text-[11px] font-medium transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-                        >
-                          <span>Ver más de {prof.career}</span>
-                          <ArrowRight className="w-3 h-3" />
-                        </button>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              goToDirectory(prof.career);
+                            }}
+                            className="w-full py-1.5 rounded-full bg-white/[0.05] hover:bg-white text-zinc-200 hover:text-zinc-950 border border-white/[0.1] text-[11px] font-medium transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                          >
+                            <span>Ver más de {prof.career}</span>
+                            <ArrowRight className="w-3 h-3" />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <button
+                  onClick={() => setActiveIndex((prev) => (prev + 1) % carouselPool.length)}
+                  aria-label="Siguiente docente"
+                  className="hidden md:flex absolute -right-3 z-20 w-8 h-8 rounded-full bg-[#121512] border border-white/[0.12] items-center justify-center text-zinc-300 hover:text-white hover:border-white/25 transition-all cursor-pointer shadow-lg"
+                >
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              {/* Mobile Carousel Controls */}
+              <div className="flex items-center justify-center gap-3 mt-5 md:hidden">
+                <button
+                  onClick={() =>
+                    setActiveIndex(
+                      (prev) => (prev - 1 + carouselPool.length) % carouselPool.length
+                    )
+                  }
+                  className="w-8 h-8 rounded-full bg-white/[0.06] border border-white/[0.1] flex items-center justify-center text-zinc-300"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                </button>
+                <span className="text-[11px] text-zinc-500">
+                  {safeIndex + 1} / {carouselPool.length}
+                </span>
+                <button
+                  onClick={() => setActiveIndex((prev) => (prev + 1) % carouselPool.length)}
+                  className="w-8 h-8 rounded-full bg-white/[0.06] border border-white/[0.1] flex items-center justify-center text-zinc-300"
+                >
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              {/* CTA to Full Filterable Directory */}
+              <div className="mt-8 flex justify-center">
+                <button
+                  onClick={() => goToDirectory()}
+                  className="inline-flex items-center gap-2.5 pl-4 pr-2 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.12] text-xs font-medium text-white transition-all cursor-pointer group"
+                >
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-emerald-200" />
+                  <span>Ver todos los docentes y filtrar por carrera</span>
+                  <span className="w-6 h-6 rounded-full bg-white text-zinc-950 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </button>
+              </div>
+            </section>
+          </RevealOnScroll>
+
+          {/* Multi-Row Visual Photo Mosaic (Artfolio Full-Bleed Style) */}
+          <RevealOnScroll delayMs={100}>
+            <section id="consejos" className="relative z-10 py-10 overflow-hidden">
+              <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-40 bg-gradient-to-r from-[#080908] via-[#080908]/85 to-transparent z-20" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-40 bg-gradient-to-l from-[#080908] via-[#080908]/85 to-transparent z-20" />
+
+              <div className="space-y-3.5">
+                {[row1, row2, row3].map((row, rowIdx) => {
+                  const marqueeItems = [...row, ...row];
+                  return (
+                    <div key={rowIdx} className="overflow-hidden">
+                      <div
+                        className={`flex w-max gap-3.5 hover:[animation-play-state:paused] ${rowIdx % 2 === 0 ? 'animate-marquee-left' : 'animate-marquee-right'
+                          }`}
+                      >
+                        {marqueeItems.map((prof, idx) => (
+                          <button
+                            key={`${prof.id}-${rowIdx}-${idx}`}
+                            onClick={() => openProfessorModal(prof)}
+                            className="group relative w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden border border-white/[0.1] hover:border-emerald-200/35 bg-[#0e110e] shrink-0 transition-all duration-300 cursor-pointer"
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={prof.avatarUrl || '/default-avatar.svg'}
+                              alt={prof.full_name}
+                              onError={(e) => {
+                                const target = e.currentTarget;
+                                if (!target.src.endsWith('/default-avatar.svg')) {
+                                  target.src = '/default-avatar.svg';
+                                }
+                              }}
+                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+
+                            {/* Subtle hover caption */}
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 text-left">
+                              <span className="text-[10px] font-medium text-emerald-200">
+                                Tier {prof.tier} · {prof.difficulty}
+                              </span>
+                              <span className="text-xs font-medium text-white truncate">
+                                {prof.full_name}
+                              </span>
+                              <span className="text-[10px] text-zinc-300 truncate">
+                                {prof.courses[0]}
+                              </span>
+                            </div>
+                          </button>
+                        ))}
                       </div>
                     </div>
                   );
                 })}
               </div>
-
-              <button
-                onClick={() => setActiveIndex((prev) => (prev + 1) % carouselPool.length)}
-                aria-label="Siguiente docente"
-                className="hidden md:flex absolute -right-3 z-20 w-8 h-8 rounded-full bg-[#121512] border border-white/[0.12] items-center justify-center text-zinc-300 hover:text-white hover:border-white/25 transition-all cursor-pointer shadow-lg"
-              >
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            {/* Mobile Carousel Controls */}
-            <div className="flex items-center justify-center gap-3 mt-5 md:hidden">
-              <button
-                onClick={() =>
-                  setActiveIndex(
-                    (prev) => (prev - 1 + carouselPool.length) % carouselPool.length
-                  )
-                }
-                className="w-8 h-8 rounded-full bg-white/[0.06] border border-white/[0.1] flex items-center justify-center text-zinc-300"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-              </button>
-              <span className="text-[11px] text-zinc-500">
-                {safeIndex + 1} / {carouselPool.length}
-              </span>
-              <button
-                onClick={() => setActiveIndex((prev) => (prev + 1) % carouselPool.length)}
-                className="w-8 h-8 rounded-full bg-white/[0.06] border border-white/[0.1] flex items-center justify-center text-zinc-300"
-              >
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            {/* CTA to Full Filterable Directory */}
-            <div className="mt-8 flex justify-center">
-              <button
-                onClick={() => goToDirectory()}
-                className="inline-flex items-center gap-2.5 pl-4 pr-2 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.12] text-xs font-medium text-white transition-all cursor-pointer group"
-              >
-                <SlidersHorizontal className="w-3.5 h-3.5 text-emerald-200" />
-                <span>Ver todos los docentes y filtrar por carrera</span>
-                <span className="w-6 h-6 rounded-full bg-white text-zinc-950 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </button>
-            </div>
-          </section>
-          </RevealOnScroll>
-
-          {/* Multi-Row Visual Photo Mosaic (Artfolio Full-Bleed Style) */}
-          <RevealOnScroll delayMs={100}>
-          <section id="consejos" className="relative z-10 py-10 overflow-hidden">
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-40 bg-gradient-to-r from-[#080908] via-[#080908]/85 to-transparent z-20" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-40 bg-gradient-to-l from-[#080908] via-[#080908]/85 to-transparent z-20" />
-
-            <div className="space-y-3.5">
-              {[row1, row2, row3].map((row, rowIdx) => {
-                const marqueeItems = [...row, ...row];
-                return (
-                  <div key={rowIdx} className="overflow-hidden">
-                    <div
-                      className={`flex w-max gap-3.5 hover:[animation-play-state:paused] ${
-                        rowIdx % 2 === 0 ? 'animate-marquee-left' : 'animate-marquee-right'
-                      }`}
-                    >
-                      {marqueeItems.map((prof, idx) => (
-                        <button
-                          key={`${prof.id}-${rowIdx}-${idx}`}
-                          onClick={() => openProfessorModal(prof)}
-                          className="group relative w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden border border-white/[0.1] hover:border-emerald-200/35 bg-[#0e110e] shrink-0 transition-all duration-300 cursor-pointer"
-                        >
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={prof.avatarUrl}
-                            alt={prof.full_name}
-                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
-
-                          {/* Subtle hover caption */}
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 text-left">
-                            <span className="text-[10px] font-medium text-emerald-200">
-                              Tier {prof.tier} · {prof.difficulty}
-                            </span>
-                            <span className="text-xs font-medium text-white truncate">
-                              {prof.full_name}
-                            </span>
-                            <span className="text-[10px] text-zinc-300 truncate">
-                              {prof.courses[0]}
-                            </span>
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
+            </section>
           </RevealOnScroll>
 
           {/* Editorial CTA Section */}
           <RevealOnScroll delayMs={120}>
-          <section className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-20 sm:py-24">
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-10">
-              <div className="flex flex-col gap-5">
-                <span className="text-xs text-zinc-500 font-medium tracking-wide">
-                  <span className="text-zinc-600">[uc]</span> Comunidad Estudiantil
-                </span>
-
-                <div className="relative w-24 h-24 rounded-full border border-white/[0.12] bg-white/[0.02] flex items-center justify-center">
-                  <div className="absolute inset-1.5 rounded-full border border-dashed border-white/[0.18] animate-spin-slow" />
-                  <span className="font-serif italic text-2xl text-zinc-200">uc</span>
-                </div>
-              </div>
-
-              <div className="md:text-right flex flex-col md:items-end">
-                <span className="text-xs text-zinc-400 mb-2">Ayuda a otros ciclos</span>
-                <h2 className="text-4xl sm:text-5xl font-medium text-white tracking-tight leading-[1.05]">
-                  Califica a tu
-                  <br />
-                  <span className="font-serif italic text-zinc-300 font-normal">
-                    Docente
+            <section className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-20 sm:py-24">
+              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-10">
+                <div className="flex flex-col gap-5">
+                  <span className="text-xs text-zinc-500 font-medium tracking-wide">
+                    <span className="text-zinc-600">[uc]</span> Comunidad Estudiantil
                   </span>
-                </h2>
 
-                <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <button
-                    onClick={() => goToDirectory()}
-                    className="px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.1] text-xs font-medium text-zinc-300 hover:text-white transition-all cursor-pointer"
-                  >
-                    Ver Directorio
-                  </button>
-                  <button
-                    onClick={() => openProfessorModal(carouselPool[safeIndex], true)}
-                    className="inline-flex items-center gap-3 pl-4 pr-1.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] text-xs font-medium text-white transition-all cursor-pointer group"
-                  >
-                    <span>Escribir Reseña</span>
-                    <span className="w-6 h-6 rounded-full bg-white text-zinc-950 flex items-center justify-center transition-transform group-hover:translate-x-0.5">
-                      <ArrowRight className="w-3.5 h-3.5" />
+                  <div className="relative w-24 h-24 rounded-full border border-white/[0.12] bg-white/[0.02] flex items-center justify-center">
+                    <div className="absolute inset-1.5 rounded-full border border-dashed border-white/[0.18] animate-spin-slow" />
+                    <span className="font-serif italic text-2xl text-zinc-200">uc</span>
+                  </div>
+                </div>
+
+                <div className="md:text-right flex flex-col md:items-end">
+                  <span className="text-xs text-zinc-400 mb-2">Ayuda a otros ciclos</span>
+                  <h2 className="text-4xl sm:text-5xl font-medium text-white tracking-tight leading-[1.05]">
+                    Califica a tu
+                    <br />
+                    <span className="font-serif italic text-zinc-300 font-normal">
+                      Docente
                     </span>
-                  </button>
+                  </h2>
+
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
+                    <button
+                      onClick={() => goToDirectory()}
+                      className="px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.1] text-xs font-medium text-zinc-300 hover:text-white transition-all cursor-pointer"
+                    >
+                      Ver Directorio
+                    </button>
+                    <button
+                      onClick={() => openProfessorModal(carouselPool[safeIndex], true)}
+                      className="inline-flex items-center gap-3 pl-4 pr-1.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] text-xs font-medium text-white transition-all cursor-pointer group"
+                    >
+                      <span>Escribir Reseña</span>
+                      <span className="w-6 h-6 rounded-full bg-white text-zinc-950 flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          </section>
+            </section>
           </RevealOnScroll>
         </>
       ) : viewMode === 'directory' ? (
@@ -992,11 +1020,10 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
                 value={selectedCourse}
                 onChange={(e) => setSelectedCourse(e.target.value)}
                 aria-label="Filtrar por asignatura"
-                className={`px-4 py-3 rounded-full text-xs font-medium border transition-colors cursor-pointer focus:outline-none max-w-[230px] ${
-                  selectedCourse !== 'all'
-                    ? 'bg-emerald-200/15 text-emerald-100 border-emerald-200/30'
-                    : 'bg-[#0d0f0d] text-zinc-300 border-white/[0.1] hover:border-white/25'
-                }`}
+                className={`px-4 py-3 rounded-full text-xs font-medium border transition-colors cursor-pointer focus:outline-none max-w-[230px] ${selectedCourse !== 'all'
+                  ? 'bg-emerald-200/15 text-emerald-100 border-emerald-200/30'
+                  : 'bg-[#0d0f0d] text-zinc-300 border-white/[0.1] hover:border-white/25'
+                  }`}
               >
                 {coursesList.map((course) => (
                   <option key={course} value={course} className="bg-[#0d0f0d] text-white">
@@ -1007,14 +1034,13 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
 
               <button
                 onClick={() => setShowMoreFilters((prev) => !prev)}
-                className={`px-4 py-3 rounded-full text-xs font-medium border transition-colors cursor-pointer flex items-center gap-2 ${
-                  showMoreFilters ||
+                className={`px-4 py-3 rounded-full text-xs font-medium border transition-colors cursor-pointer flex items-center gap-2 ${showMoreFilters ||
                   selectedCareer !== 'all' ||
                   selectedCampus !== 'all' ||
                   selectedDifficulty !== 'all'
-                    ? 'bg-emerald-200/15 text-emerald-100 border-emerald-200/30'
-                    : 'bg-[#0d0f0d] text-zinc-300 border-white/[0.1] hover:border-white/25'
-                }`}
+                  ? 'bg-emerald-200/15 text-emerald-100 border-emerald-200/30'
+                  : 'bg-[#0d0f0d] text-zinc-300 border-white/[0.1] hover:border-white/25'
+                  }`}
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 <span>Más filtros</span>
@@ -1024,21 +1050,19 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
               <div className="flex items-center rounded-full bg-[#0d0f0d] border border-white/[0.1] p-1">
                 <button
                   onClick={() => setDirectoryLayout('cards')}
-                  className={`px-3 py-1.5 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
-                    directoryLayout === 'cards'
-                      ? 'bg-white text-zinc-950'
-                      : 'text-zinc-400 hover:text-white'
-                  }`}
+                  className={`px-3 py-1.5 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${directoryLayout === 'cards'
+                    ? 'bg-white text-zinc-950'
+                    : 'text-zinc-400 hover:text-white'
+                    }`}
                 >
                   Tarjetas
                 </button>
                 <button
                   onClick={() => setDirectoryLayout('tierlist')}
-                  className={`px-3 py-1.5 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
-                    directoryLayout === 'tierlist'
-                      ? 'bg-white text-zinc-950'
-                      : 'text-zinc-400 hover:text-white'
-                  }`}
+                  className={`px-3 py-1.5 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${directoryLayout === 'tierlist'
+                    ? 'bg-white text-zinc-950'
+                    : 'text-zinc-400 hover:text-white'
+                    }`}
                 >
                   Tier List
                 </button>
@@ -1050,27 +1074,25 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
           <div className="flex flex-wrap items-center gap-2 mb-6">
             <button
               onClick={resetFilters}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${
-                selectedTier === 'all' &&
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${selectedTier === 'all' &&
                 selectedDifficulty === 'all' &&
                 plagiarismFilter === 'all' &&
                 selectedSeniority === 'all' &&
                 selectedCareer === 'all' &&
                 selectedCourse === 'all' &&
                 selectedCampus === 'all'
-                  ? 'bg-white text-zinc-950 border-white'
-                  : 'bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:text-white'
-              }`}
+                ? 'bg-white text-zinc-950 border-white'
+                : 'bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:text-white'
+                }`}
             >
               Todos ({professors.length})
             </button>
             <button
               onClick={() => setSelectedTier((prev) => (prev === 'S' ? 'all' : 'S'))}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${
-                selectedTier === 'S'
-                  ? 'bg-emerald-300/20 text-emerald-100 border-emerald-200/35'
-                  : 'bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:text-white'
-              }`}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${selectedTier === 'S'
+                ? 'bg-emerald-300/20 text-emerald-100 border-emerald-200/35'
+                : 'bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:text-white'
+                }`}
             >
               Top Tier S
             </button>
@@ -1078,11 +1100,10 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
               onClick={() =>
                 setSelectedDifficulty((prev) => (prev === 'Fácil' ? 'all' : 'Fácil'))
               }
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${
-                selectedDifficulty === 'Fácil'
-                  ? 'bg-emerald-300/20 text-emerald-100 border-emerald-200/35'
-                  : 'bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:text-white'
-              }`}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${selectedDifficulty === 'Fácil'
+                ? 'bg-emerald-300/20 text-emerald-100 border-emerald-200/35'
+                : 'bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:text-white'
+                }`}
             >
               Accesibles (Fácil)
             </button>
@@ -1090,11 +1111,10 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
               onClick={() =>
                 setPlagiarismFilter((prev) => (prev === 'yes' ? 'all' : 'yes'))
               }
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${
-                plagiarismFilter === 'yes'
-                  ? 'bg-emerald-300/20 text-emerald-100 border-emerald-200/35'
-                  : 'bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:text-white'
-              }`}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${plagiarismFilter === 'yes'
+                ? 'bg-emerald-300/20 text-emerald-100 border-emerald-200/35'
+                : 'bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:text-white'
+                }`}
             >
               Flexible en Plagio
             </button>
@@ -1102,11 +1122,10 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
               onClick={() =>
                 setSelectedSeniority((prev) => (prev === 'nuevo' ? 'all' : 'nuevo'))
               }
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${
-                selectedSeniority === 'nuevo'
-                  ? 'bg-sky-300/20 text-sky-100 border-sky-200/35'
-                  : 'bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:text-white'
-              }`}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${selectedSeniority === 'nuevo'
+                ? 'bg-sky-300/20 text-sky-100 border-sky-200/35'
+                : 'bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:text-white'
+                }`}
             >
               Docentes Nuevos
             </button>
@@ -1114,11 +1133,10 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
               onClick={() =>
                 setSelectedSeniority((prev) => (prev === 'antiguo' ? 'all' : 'antiguo'))
               }
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${
-                selectedSeniority === 'antiguo'
-                  ? 'bg-white/[0.15] text-white border-white/30'
-                  : 'bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:text-white'
-              }`}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${selectedSeniority === 'antiguo'
+                ? 'bg-white/[0.15] text-white border-white/30'
+                : 'bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:text-white'
+                }`}
             >
               Con trayectoria
             </button>
@@ -1205,14 +1223,14 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
               selectedCourse !== 'all' ||
               selectedCampus !== 'all' ||
               searchQuery.trim() !== '') && (
-              <button
-                onClick={resetFilters}
-                className="inline-flex items-center gap-1 text-zinc-400 hover:text-white cursor-pointer"
-              >
-                <RotateCcw className="w-3 h-3" />
-                <span>Restablecer</span>
-              </button>
-            )}
+                <button
+                  onClick={resetFilters}
+                  className="inline-flex items-center gap-1 text-zinc-400 hover:text-white cursor-pointer"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  <span>Restablecer</span>
+                </button>
+              )}
           </div>
 
           {/* Filtered Professors: Cards View OR Tier List View */}
@@ -1237,11 +1255,10 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
                 <div
                   key={prof.id}
                   onClick={() => openProfessorModal(prof)}
-                  className={`group rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 cursor-pointer border ${
-                    prof.tier === 'S'
-                      ? 'bg-[radial-gradient(ellipse_at_top_left,rgba(130,170,135,0.12)_0%,rgba(13,15,13,0.98)_65%)] border-white/[0.1] hover:border-emerald-200/30'
-                      : 'bg-[#0d0f0d] border-white/[0.08] hover:border-white/[0.2]'
-                  }`}
+                  className={`group rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 cursor-pointer border ${prof.tier === 'S'
+                    ? 'bg-[radial-gradient(ellipse_at_top_left,rgba(130,170,135,0.12)_0%,rgba(13,15,13,0.98)_65%)] border-white/[0.1] hover:border-emerald-200/30'
+                    : 'bg-[#0d0f0d] border-white/[0.08] hover:border-white/[0.2]'
+                    }`}
                 >
                   <div>
                     {/* Header: Photo + Full Name + Tier */}
@@ -1268,9 +1285,8 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
                       </div>
 
                       <span
-                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border shrink-0 ${
-                          TIER_META[prof.tier].badgeClass
-                        }`}
+                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border shrink-0 ${TIER_META[prof.tier].badgeClass
+                          }`}
                       >
                         Tier {prof.tier}
                       </span>
@@ -1287,13 +1303,12 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
                     <div className="flex items-center gap-4 text-xs">
                       <span className="flex items-center gap-1.5 text-zinc-300">
                         <span
-                          className={`w-1.5 h-1.5 rounded-full ${
-                            prof.difficulty === 'Fácil'
-                              ? 'bg-emerald-300'
-                              : prof.difficulty === 'Intermedio'
+                          className={`w-1.5 h-1.5 rounded-full ${prof.difficulty === 'Fácil'
+                            ? 'bg-emerald-300'
+                            : prof.difficulty === 'Intermedio'
                               ? 'bg-amber-300'
                               : 'bg-rose-300'
-                          }`}
+                            }`}
                         />
                         {prof.difficulty}
                       </span>
@@ -1416,18 +1431,16 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
                 {/* Floating Badges */}
                 <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
                   <span
-                    className={`px-3 py-1 rounded-full text-xs font-semibold border backdrop-blur-md ${
-                      TIER_META[activeDetailProf.tier].badgeClass
-                    }`}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold border backdrop-blur-md ${TIER_META[activeDetailProf.tier].badgeClass
+                      }`}
                   >
                     Tier {activeDetailProf.tier}
                   </span>
                   <span
-                    className={`px-3 py-1 rounded-full text-[11px] border backdrop-blur-md ${
-                      activeDetailProf.seniority === 'nuevo'
-                        ? 'bg-sky-300/15 border-sky-200/25 text-sky-200'
-                        : 'bg-white/[0.08] border-white/[0.12] text-zinc-200'
-                    }`}
+                    className={`px-3 py-1 rounded-full text-[11px] border backdrop-blur-md ${activeDetailProf.seniority === 'nuevo'
+                      ? 'bg-sky-300/15 border-sky-200/25 text-sky-200'
+                      : 'bg-white/[0.08] border-white/[0.12] text-zinc-200'
+                      }`}
                   >
                     {activeDetailProf.seniority === 'nuevo'
                       ? `Docente Nuevo · ${activeDetailProf.yearsExperience} años`
@@ -1473,11 +1486,10 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
                     ¿Plagio?
                   </div>
                   <div
-                    className={`text-xs font-medium mt-1 ${
-                      activeDetailProf.allowsPlagiarism
-                        ? 'text-emerald-200'
-                        : 'text-rose-200'
-                    }`}
+                    className={`text-xs font-medium mt-1 ${activeDetailProf.allowsPlagiarism
+                      ? 'text-emerald-200'
+                      : 'text-rose-200'
+                      }`}
                   >
                     {activeDetailProf.allowsPlagiarism ? 'Sí (Flexible)' : 'No (Estricto)'}
                   </div>
@@ -1532,11 +1544,10 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
                       <button
                         key={course}
                         onClick={() => setSelectedDetailCourse(course)}
-                        className={`px-3.5 py-2 rounded-xl text-xs border transition-all cursor-pointer ${
-                          isSelected
-                            ? 'bg-white text-zinc-950 border-white font-medium'
-                            : 'bg-white/[0.03] text-zinc-300 border-white/[0.09] hover:border-white/25'
-                        }`}
+                        className={`px-3.5 py-2 rounded-xl text-xs border transition-all cursor-pointer ${isSelected
+                          ? 'bg-white text-zinc-950 border-white font-medium'
+                          : 'bg-white/[0.03] text-zinc-300 border-white/[0.09] hover:border-white/25'
+                          }`}
                       >
                         {course}
                       </button>
@@ -1560,11 +1571,10 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
                   <div className="px-4 py-3 flex items-center justify-between gap-4">
                     <span className="text-zinc-500">Política de Plagio / Copia</span>
                     <span
-                      className={`font-medium flex items-center gap-1.5 ${
-                        activeDetailProf.allowsPlagiarism
-                          ? 'text-emerald-200'
-                          : 'text-rose-200'
-                      }`}
+                      className={`font-medium flex items-center gap-1.5 ${activeDetailProf.allowsPlagiarism
+                        ? 'text-emerald-200'
+                        : 'text-rose-200'
+                        }`}
                     >
                       {activeDetailProf.allowsPlagiarism ? (
                         <>
@@ -1695,11 +1705,10 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
                           type="button"
                           key={d}
                           onClick={() => setReviewDifficulty(d)}
-                          className={`flex-1 py-2 rounded-xl text-[11px] border cursor-pointer transition-colors ${
-                            reviewDifficulty === d
-                              ? 'bg-white text-zinc-950 border-white font-medium'
-                              : 'bg-black/30 text-zinc-400 border-white/[0.08]'
-                          }`}
+                          className={`flex-1 py-2 rounded-xl text-[11px] border cursor-pointer transition-colors ${reviewDifficulty === d
+                            ? 'bg-white text-zinc-950 border-white font-medium'
+                            : 'bg-black/30 text-zinc-400 border-white/[0.08]'
+                            }`}
                         >
                           {d}
                         </button>
@@ -1720,11 +1729,10 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
                           type="button"
                           key={opt.label}
                           onClick={() => setReviewAllowsPlagiarism(opt.val)}
-                          className={`flex-1 py-2 rounded-xl text-[11px] border cursor-pointer transition-colors ${
-                            reviewAllowsPlagiarism === opt.val
-                              ? 'bg-emerald-200/20 text-emerald-100 border-emerald-200/35 font-medium'
-                              : 'bg-black/30 text-zinc-400 border-white/[0.08]'
-                          }`}
+                          className={`flex-1 py-2 rounded-xl text-[11px] border cursor-pointer transition-colors ${reviewAllowsPlagiarism === opt.val
+                            ? 'bg-emerald-200/20 text-emerald-100 border-emerald-200/35 font-medium'
+                            : 'bg-black/30 text-zinc-400 border-white/[0.08]'
+                            }`}
                         >
                           {opt.label}
                         </button>
@@ -1742,11 +1750,10 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
                           type="button"
                           key={t}
                           onClick={() => setReviewTierVote(t)}
-                          className={`flex-1 py-2 rounded-xl text-[11px] border cursor-pointer transition-colors ${
-                            reviewTierVote === t
-                              ? 'bg-white text-zinc-950 border-white font-semibold'
-                              : 'bg-black/30 text-zinc-400 border-white/[0.08]'
-                          }`}
+                          className={`flex-1 py-2 rounded-xl text-[11px] border cursor-pointer transition-colors ${reviewTierVote === t
+                            ? 'bg-white text-zinc-950 border-white font-semibold'
+                            : 'bg-black/30 text-zinc-400 border-white/[0.08]'
+                            }`}
                         >
                           {t}
                         </button>
@@ -1766,11 +1773,10 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
                         className="cursor-pointer"
                       >
                         <Star
-                          className={`w-4 h-4 ${
-                            n <= reviewRating
-                              ? 'fill-amber-300 text-amber-300'
-                              : 'text-zinc-700'
-                          }`}
+                          className={`w-4 h-4 ${n <= reviewRating
+                            ? 'fill-amber-300 text-amber-300'
+                            : 'text-zinc-700'
+                            }`}
                         />
                       </button>
                     ))}
@@ -1835,11 +1841,10 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
                             {rev.difficulty}
                           </span>
                           <span
-                            className={`px-2 py-0.5 rounded border text-[10px] ${
-                              rev.allowsPlagiarism
-                                ? 'bg-emerald-300/10 border-emerald-200/20 text-emerald-200'
-                                : 'bg-rose-300/10 border-rose-200/20 text-rose-200'
-                            }`}
+                            className={`px-2 py-0.5 rounded border text-[10px] ${rev.allowsPlagiarism
+                              ? 'bg-emerald-300/10 border-emerald-200/20 text-emerald-200'
+                              : 'bg-rose-300/10 border-rose-200/20 text-rose-200'
+                              }`}
                           >
                             Plagio: {rev.allowsPlagiarism ? 'Sí' : 'No'}
                           </span>
@@ -1855,11 +1860,10 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
                       <span className="text-[10px] text-zinc-600">{rev.date}</span>
                       <button
                         onClick={() => handleUpvoteReview(activeDetailProf.id, rev.id)}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] border transition-colors cursor-pointer ${
-                          isUpvoted
-                            ? 'bg-emerald-200/15 border-emerald-200/30 text-emerald-200'
-                            : 'bg-white/[0.03] border-white/[0.08] text-zinc-400 hover:text-white'
-                        }`}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] border transition-colors cursor-pointer ${isUpvoted
+                          ? 'bg-emerald-200/15 border-emerald-200/30 text-emerald-200'
+                          : 'bg-white/[0.03] border-white/[0.08] text-zinc-400 hover:text-white'
+                          }`}
                       >
                         <ThumbsUp className="w-3 h-3" />
                         <span>Útil ({rev.helpfulCount})</span>
@@ -1898,7 +1902,7 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
 
             <div className="relative z-10 mt-8 flex flex-wrap items-end justify-between gap-4">
               <span className="text-[10px] text-zinc-600">
-                Roadmap UC © 2026. Hecho por estudiantes.
+                Roadmap UC © 2026. Hecho por AlexOD.
               </span>
 
               <div className="flex flex-wrap items-center justify-end gap-1.5 max-w-xs">
