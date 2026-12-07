@@ -77,17 +77,19 @@ export const PastExamsGallery: React.FC<PastExamsGalleryProps> = ({
 
   // Load from localStorage if present
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setExams(parsed);
+    queueMicrotask(() => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setExams(parsed);
+          }
         }
+      } catch (e) {
+        console.error('Error loading past exams from storage:', e);
       }
-    } catch (e) {
-      console.error('Error loading past exams from storage:', e);
-    }
+    });
   }, []);
 
   // Save to localStorage helper

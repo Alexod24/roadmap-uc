@@ -224,15 +224,15 @@ export const RoadmapVisualCanvas: React.FC<RoadmapVisualCanvasProps> = ({
 
         {/* Card Body */}
         <div
-          className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg border-2 border-zinc-950 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-transform hover:-translate-y-0.5 ${
+          className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border transition-all hover:-translate-y-0.5 ${
             isDone
-              ? 'bg-[#dcfce7] border-emerald-900'
-              : 'bg-[#fef08a] hover:bg-[#fde047]'
+              ? 'bg-emerald-300/10 border-emerald-200/30 text-white'
+              : 'bg-white/[0.04] hover:bg-white/[0.08] border-white/[0.1] hover:border-emerald-200/30 text-zinc-100'
           }`}
         >
           <span
-            className={`text-xs sm:text-[13px] font-bold text-zinc-950 leading-snug ${
-              isDone ? 'line-through text-zinc-600' : ''
+            className={`text-xs sm:text-[13px] font-medium leading-snug ${
+              isDone ? 'line-through text-zinc-400' : 'text-white'
             }`}
           >
             {title}
@@ -246,15 +246,15 @@ export const RoadmapVisualCanvas: React.FC<RoadmapVisualCanvasProps> = ({
               onToggleComplete(nodeId);
             }}
             title={isDone ? 'Marcar incompleto' : 'Marcar completado'}
-            className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 border border-zinc-950 transition-colors ${
+            className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 border transition-colors cursor-pointer ${
               isDone
-                ? 'bg-emerald-600 text-white'
+                ? 'bg-emerald-300 text-zinc-950 border-emerald-300'
                 : checkColor === 'purple'
-                ? 'bg-[#7c3aed] text-white'
-                : 'bg-[#16a34a] text-white'
+                ? 'bg-white/[0.08] text-zinc-300 border-white/[0.15]'
+                : 'bg-emerald-200/15 text-emerald-200 border-emerald-200/30'
             }`}
           >
-            <Check className="w-2.5 h-2.5 stroke-[3]" />
+            <Check className="w-3 h-3" />
           </button>
         </div>
       </div>
@@ -264,7 +264,7 @@ export const RoadmapVisualCanvas: React.FC<RoadmapVisualCanvasProps> = ({
   return (
     <div
       ref={containerRef}
-      className="relative w-full overflow-x-auto min-w-[760px] py-6 px-4 bg-[#12151a] text-zinc-100"
+      className="relative w-full overflow-x-auto min-w-[760px] py-6 px-4 bg-[#0d0f0d] text-zinc-100"
     >
       {/* Dynamic SVG Layer for Real Connectors & Arrows */}
       <svg
@@ -281,7 +281,7 @@ export const RoadmapVisualCanvas: React.FC<RoadmapVisualCanvasProps> = ({
             markerHeight="6"
             orient="auto-start-reverse"
           >
-            <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb" />
+            <path d="M 0 1 L 9 5 L 0 9 z" fill="rgba(167, 243, 208, 0.45)" />
           </marker>
         </defs>
 
@@ -290,7 +290,7 @@ export const RoadmapVisualCanvas: React.FC<RoadmapVisualCanvasProps> = ({
             key={p.id}
             d={p.d}
             fill="none"
-            stroke="#2563eb"
+            stroke="rgba(167, 243, 208, 0.35)"
             strokeWidth={p.isDotted ? '2' : '2.5'}
             strokeDasharray={p.isDotted ? '3,4' : undefined}
             markerEnd={p.hasArrow ? 'url(#blue-arrow)' : undefined}
@@ -307,7 +307,7 @@ export const RoadmapVisualCanvas: React.FC<RoadmapVisualCanvasProps> = ({
           {/* Main Stage 1 Box */}
           <div
             data-node-id="box-conteo"
-            className="bg-[#ffe500] hover:bg-[#fed700] text-zinc-950 font-bold px-4 py-3 rounded-lg border-2 border-zinc-950 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] text-center text-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
+            className="bg-[radial-gradient(ellipse_at_center,rgba(130,170,135,0.18)_0%,rgba(17,20,17,0.95)_80%)] text-white font-medium px-4 py-3 rounded-2xl border border-emerald-200/25 text-center text-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
           >
             Fundamentos y Conteo
           </div>
@@ -326,7 +326,7 @@ export const RoadmapVisualCanvas: React.FC<RoadmapVisualCanvasProps> = ({
           {/* Main Stage 2 Box */}
           <div
             data-node-id="box-recurrencia"
-            className="bg-[#ffe500] hover:bg-[#fed700] text-zinc-950 font-bold px-4 py-3 rounded-lg border-2 border-zinc-950 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] text-center text-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
+            className="bg-[radial-gradient(ellipse_at_center,rgba(130,170,135,0.18)_0%,rgba(17,20,17,0.95)_80%)] text-white font-medium px-4 py-3 rounded-2xl border border-emerald-200/25 text-center text-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
           >
             Relaciones de Recurrencia
           </div>
@@ -343,7 +343,7 @@ export const RoadmapVisualCanvas: React.FC<RoadmapVisualCanvasProps> = ({
           {/* Main Stage 3 Box */}
           <div
             data-node-id="box-grafos"
-            className="bg-[#ffe500] hover:bg-[#fed700] text-zinc-950 font-bold px-4 py-3 rounded-lg border-2 border-zinc-950 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] text-center text-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
+            className="bg-[radial-gradient(ellipse_at_center,rgba(130,170,135,0.18)_0%,rgba(17,20,17,0.95)_80%)] text-white font-medium px-4 py-3 rounded-2xl border border-emerald-200/25 text-center text-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
           >
             Teoría de Grafos
           </div>
@@ -362,7 +362,7 @@ export const RoadmapVisualCanvas: React.FC<RoadmapVisualCanvasProps> = ({
           {/* Main Stage 4 Box */}
           <div
             data-node-id="box-arboles"
-            className="bg-[#ffe500] hover:bg-[#fed700] text-zinc-950 font-bold px-4 py-3 rounded-lg border-2 border-zinc-950 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] text-center text-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
+            className="bg-[radial-gradient(ellipse_at_center,rgba(130,170,135,0.18)_0%,rgba(17,20,17,0.95)_80%)] text-white font-medium px-4 py-3 rounded-2xl border border-emerald-200/25 text-center text-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
           >
             Árboles
           </div>
@@ -400,7 +400,7 @@ export const RoadmapVisualCanvas: React.FC<RoadmapVisualCanvasProps> = ({
             {/* Box 5: Estructuras Algebraicas */}
             <div
               data-node-id="box-algebraicas"
-              className="w-full bg-[#ffe500] hover:bg-[#fed700] text-zinc-950 font-bold px-4 py-3 rounded-lg border-2 border-zinc-950 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] text-center text-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
+              className="w-full bg-[radial-gradient(ellipse_at_center,rgba(130,170,135,0.18)_0%,rgba(17,20,17,0.95)_80%)] text-white font-medium px-4 py-3 rounded-2xl border border-emerald-200/25 text-center text-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
             >
               Estructuras Algebraicas
             </div>
@@ -408,7 +408,7 @@ export const RoadmapVisualCanvas: React.FC<RoadmapVisualCanvasProps> = ({
             {/* Box 6: Modelos de Computación */}
             <div
               data-node-id="box-modelos"
-              className="w-full bg-[#ffe500] hover:bg-[#fed700] text-zinc-950 font-bold px-4 py-3 rounded-lg border-2 border-zinc-950 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] text-center text-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
+              className="w-full bg-[radial-gradient(ellipse_at_center,rgba(130,170,135,0.18)_0%,rgba(17,20,17,0.95)_80%)] text-white font-medium px-4 py-3 rounded-2xl border border-emerald-200/25 text-center text-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
             >
               Modelos de Computación
             </div>
@@ -433,7 +433,7 @@ export const RoadmapVisualCanvas: React.FC<RoadmapVisualCanvasProps> = ({
                 data-node-id="btn-tutor-bottom"
                 type="button"
                 onClick={() => onOpenTutor && onOpenTutor()}
-                className="flex items-center justify-center gap-2 bg-[#ffe500] hover:bg-amber-400 text-zinc-950 px-5 py-2.5 rounded-full text-xs font-black shadow-md cursor-pointer transition-transform hover:-translate-y-0.5"
+                className="flex items-center justify-center gap-2 bg-white hover:bg-zinc-200 text-zinc-950 px-5 py-2.5 rounded-full text-xs font-medium shadow-md cursor-pointer transition-transform hover:-translate-y-0.5"
               >
                 <Sparkles className="w-4 h-4 text-zinc-950" />
                 <span>Tutor IA</span>
@@ -450,7 +450,7 @@ export const RoadmapVisualCanvas: React.FC<RoadmapVisualCanvasProps> = ({
             {/* Box 7: Álgebra de Boole */}
             <div
               data-node-id="box-boole"
-              className="bg-[#ffe500] hover:bg-[#fed700] text-zinc-950 font-bold px-4 py-3 rounded-lg border-2 border-zinc-950 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] text-center text-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
+              className="bg-[radial-gradient(ellipse_at_center,rgba(130,170,135,0.18)_0%,rgba(17,20,17,0.95)_80%)] text-white font-medium px-4 py-3 rounded-2xl border border-emerald-200/25 text-center text-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
             >
               Álgebra de Boole
             </div>
@@ -458,7 +458,7 @@ export const RoadmapVisualCanvas: React.FC<RoadmapVisualCanvasProps> = ({
             {/* Box 8: Gramáticas y Lenguajes */}
             <div
               data-node-id="box-gramaticas"
-              className="bg-[#ffe500] hover:bg-[#fed700] text-zinc-950 font-bold px-4 py-3 rounded-lg border-2 border-zinc-950 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] text-center text-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
+              className="bg-[radial-gradient(ellipse_at_center,rgba(130,170,135,0.18)_0%,rgba(17,20,17,0.95)_80%)] text-white font-medium px-4 py-3 rounded-2xl border border-emerald-200/25 text-center text-sm transition-transform hover:-translate-y-0.5 cursor-pointer"
             >
               Gramáticas y Lenguajes
             </div>

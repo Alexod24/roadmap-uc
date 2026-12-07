@@ -65,49 +65,46 @@ export const GlobalNavbar: React.FC<GlobalNavbarProps> = ({
 
   return (
     <>
-      <nav className="w-full bg-[#12151a] dark:bg-[#12151a] border-b border-zinc-800 dark:border-zinc-800 text-zinc-100 sticky top-0 z-40 font-sans shadow-md transition-colors">
+      <nav className="w-full bg-[#080908]/85 backdrop-blur-md border-b border-white/[0.06] text-zinc-100 sticky top-0 z-40 font-sans transition-colors">
         {/* Top Brand Bar */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
 
           {/* Left: University & Platform Brand */}
           <div className="flex items-center gap-3">
             <button
               onClick={onNavigateToCareers}
               className="flex items-center gap-2.5 group cursor-pointer text-left"
-              title="Volver a la selección de Carreras"
+              title="Volver al inicio"
             >
-              <div className="w-9 h-9 rounded-lg bg-[#ffe500] border-2 border-zinc-950 flex items-center justify-center font-black text-zinc-950 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-transform group-hover:-translate-y-0.5">
-                <GraduationCap className="w-5 h-5" />
-              </div>
               <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="font-black text-base sm:text-lg text-white tracking-tight leading-none">
-                    Roadmap UC
+                <div className="flex items-center gap-2">
+                  <span className="font-medium text-base sm:text-lg text-white tracking-tight leading-none">
+                    roadmap<span className="font-serif italic text-zinc-400 font-normal">.uc</span>
                   </span>
-                  <span className="bg-[#ffe500] text-zinc-950 text-[9px] font-black px-1.5 py-0.2 rounded uppercase tracking-wider">
+                  <span className="bg-white/[0.06] border border-white/[0.1] text-zinc-300 text-[9px] font-medium px-2 py-0.5 rounded-full uppercase tracking-wider">
                     2026
                   </span>
                 </div>
-                <span className="text-[11px] text-zinc-400 font-semibold block leading-tight">
-                  Universidad Continental • Portal de Rutas
+                <span className="text-[11px] text-zinc-500 block leading-tight mt-0.5">
+                  Universidad Continental · Rutas
                 </span>
               </div>
             </button>
 
             {/* Breadcrumb pills when viewing a course */}
             {currentView === 'course_roadmap' && currentCareer && (
-              <div className="hidden lg:flex items-center gap-1.5 ml-4 pl-4 border-l border-zinc-800 text-xs font-semibold text-zinc-400">
+              <div className="hidden lg:flex items-center gap-1.5 ml-3 pl-3 border-l border-white/[0.08] text-xs text-zinc-400">
                 <button
                   onClick={onNavigateToCareers}
-                  className="hover:text-white hover:underline cursor-pointer flex items-center gap-1"
+                  className="hover:text-white cursor-pointer flex items-center gap-1 transition-colors"
                 >
                   <HomeIcon className="w-3.5 h-3.5" />
-                  <span>Carreras</span>
+                  <span>Inicio</span>
                 </button>
                 <span className="text-zinc-600">/</span>
-                <span className="text-zinc-300">{currentCareer.name}</span>
+                <span className="text-zinc-400 truncate max-w-[160px]">{currentCareer.name}</span>
                 <span className="text-zinc-600">/</span>
-                <span className="bg-[#ffe500] text-zinc-950 px-2 py-0.5 rounded font-black text-[11px]">
+                <span className="bg-white/[0.08] border border-white/[0.12] text-white px-2.5 py-0.5 rounded-full font-medium text-[11px] truncate max-w-[180px]">
                   {currentCourseName}
                 </span>
               </div>
@@ -115,69 +112,56 @@ export const GlobalNavbar: React.FC<GlobalNavbarProps> = ({
           </div>
 
           {/* Center: Search Button */}
-          <div className="hidden md:flex items-center flex-1 max-w-md mx-4">
+          <div className="hidden md:flex items-center flex-1 max-w-xs mx-4">
             <button
               onClick={() => setIsSearchOpen(true)}
-              className="w-full flex items-center justify-between bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-400 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer"
+              className="w-full flex items-center justify-between bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.09] text-zinc-400 px-3.5 py-1.5 rounded-full text-xs transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-2">
                 <Search className="w-3.5 h-3.5 text-zinc-400" />
-                <span>Buscar carrera, curso o tema...</span>
+                <span>Buscar curso o tema...</span>
               </div>
-              <kbd className="hidden sm:inline-block bg-zinc-800 border border-zinc-700 rounded px-1.5 py-0.5 text-[10px] font-mono text-zinc-300 shadow-2xs">
-                Buscar
-              </kbd>
             </button>
           </div>
 
           {/* Right: Actions, Campus selector, Theme Toggle & Navigation */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2">
             {/* Campus Selector */}
-            <div className="hidden sm:flex items-center gap-1 text-xs font-semibold bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1 text-zinc-300">
+            <div className="hidden sm:flex items-center gap-1 text-xs bg-white/[0.04] border border-white/[0.09] rounded-full px-3 py-1.5 text-zinc-300">
               <MapPin className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
               <select
                 value={selectedCampus}
                 onChange={(e) => setSelectedCampus(e.target.value)}
                 aria-label="Seleccionar sede"
-                className="bg-transparent focus:outline-none cursor-pointer text-xs font-semibold text-zinc-200"
+                className="bg-transparent focus:outline-none cursor-pointer text-xs text-zinc-200"
               >
-                <option value="Sede Huancayo" className="bg-zinc-900 text-white">Huancayo</option>
-                <option value="Sede Lima" className="bg-zinc-900 text-white">Lima</option>
-                <option value="Sede Arequipa" className="bg-zinc-900 text-white">Arequipa</option>
-                <option value="Sede Cusco" className="bg-zinc-900 text-white">Cusco</option>
-                <option value="A Distancia" className="bg-zinc-900 text-white">A Distancia</option>
+                <option value="Sede Huancayo" className="bg-[#0d0f0d] text-white">Huancayo</option>
+                <option value="Sede Lima" className="bg-[#0d0f0d] text-white">Lima</option>
+                <option value="Sede Arequipa" className="bg-[#0d0f0d] text-white">Arequipa</option>
+                <option value="Sede Cusco" className="bg-[#0d0f0d] text-white">Cusco</option>
+                <option value="A Distancia" className="bg-[#0d0f0d] text-white">A Distancia</option>
               </select>
             </div>
 
-            {/* Quick Button to go back to Carreras Hub */}
+            {/* Quick Button to go back to Home / Docentes */}
             <button
               onClick={onNavigateToCareers}
-              className={`flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${
-                currentView === 'careers_home'
-                  ? 'bg-[#ffe500] text-zinc-950 border-[#ffe500] shadow-xs'
-                  : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border-zinc-700'
-              }`}
+              className="flex items-center gap-1.5 text-xs font-medium px-3.5 py-1.5 rounded-full bg-white text-zinc-950 hover:bg-zinc-200 transition-all cursor-pointer"
             >
               <Compass className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Explorar</span> Carreras
+              <span className="hidden sm:inline">Docentes</span>
             </button>
 
             {/* Dark / Light Theme Toggle Button */}
             <button
               onClick={toggleTheme}
               title={theme === 'dark' ? 'Cambiar a tema Claro (Light)' : 'Cambiar a tema Oscuro (Dark)'}
-              className="flex items-center gap-1.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors"
+              className="flex items-center justify-center w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/[0.09] text-zinc-300 border border-white/[0.09] cursor-pointer transition-colors"
             >
               {theme === 'dark' ? (
-                <>
-                  <Sun className="w-4 h-4 text-amber-400" />
-                  <span className="hidden xl:inline text-[11px]">Tema Claro</span>
-                </>
+                <Sun className="w-3.5 h-3.5 text-zinc-300" />
               ) : (
-                <>
-                  <Moon className="w-4 h-4 text-blue-400" />
-                  <span className="hidden xl:inline text-[11px]">Tema Oscuro</span>
-                </>
+                <Moon className="w-3.5 h-3.5 text-zinc-300" />
               )}
             </button>
           </div>

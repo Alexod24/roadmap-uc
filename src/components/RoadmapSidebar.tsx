@@ -48,13 +48,13 @@ export const RoadmapSidebar: React.FC<RoadmapSidebarProps> = ({
   return (
     <aside className="w-full lg:w-64 flex flex-col gap-4 text-xs font-sans">
       {/* 1. ACADEMIC CYCLE SELECTOR (Ciclo I - Ciclo X) */}
-      <div className="bg-[#181b22] border border-zinc-700/80 rounded-xl p-3.5 shadow-sm text-zinc-200">
-        <div className="flex items-center justify-between mb-2.5 pb-2 border-b border-zinc-800">
-          <div className="flex items-center gap-1.5 font-extrabold text-white text-xs sm:text-sm">
-            <Layers className="w-4 h-4 text-amber-400" />
+      <div className="bg-[#0d0f0d] border border-white/[0.08] rounded-2xl p-4 text-zinc-200">
+        <div className="flex items-center justify-between mb-3 pb-2.5 border-b border-white/[0.06]">
+          <div className="flex items-center gap-1.5 font-medium text-white text-xs sm:text-sm">
+            <Layers className="w-4 h-4 text-emerald-200" />
             <span>Malla Curricular</span>
           </div>
-          <span className="text-[10px] bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold px-1.5 py-0.5 rounded">
+          <span className="text-[10px] bg-white/[0.05] text-zinc-300 border border-white/[0.09] font-medium px-2 py-0.5 rounded-full">
             10 Ciclos
           </span>
         </div>
@@ -67,9 +67,9 @@ export const RoadmapSidebar: React.FC<RoadmapSidebarProps> = ({
               <button
                 key={cycle}
                 onClick={() => onSelectCycle && onSelectCycle(cycle)}
-                className={`py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all text-left flex items-center justify-between cursor-pointer border ${isSelected
-                    ? 'bg-[#ffe500] text-zinc-950 border-[#ffe500] shadow-sm font-black'
-                    : 'bg-zinc-900/90 text-zinc-300 border-zinc-800 hover:bg-zinc-800 hover:text-white'
+                className={`py-1.5 px-2.5 rounded-xl text-[11px] font-medium transition-all text-left flex items-center justify-between cursor-pointer border ${isSelected
+                    ? 'bg-white text-zinc-950 border-white'
+                    : 'bg-white/[0.03] text-zinc-400 border-white/[0.07] hover:bg-white/[0.07] hover:text-white'
                   }`}
               >
                 <span>{cycle}</span>
@@ -80,8 +80,8 @@ export const RoadmapSidebar: React.FC<RoadmapSidebarProps> = ({
         </div>
 
         {/* Courses in Selected Cycle */}
-        <div className="pt-2 border-t border-zinc-800/80">
-          <div className="flex items-center justify-between text-[11px] text-zinc-400 font-semibold mb-2">
+        <div className="pt-2.5 border-t border-white/[0.06]">
+          <div className="flex items-center justify-between text-[11px] text-zinc-400 font-medium mb-2">
             <span>Cursos de {selectedCycle}:</span>
             <span className="text-zinc-500 text-[10px]">
               {coursesForSelectedCycle.length} materias
@@ -95,28 +95,28 @@ export const RoadmapSidebar: React.FC<RoadmapSidebarProps> = ({
                 <button
                   key={course.id}
                   onClick={() => onSelectCourse && onSelectCourse(course.id)}
-                  className={`w-full text-left p-2 rounded-lg border transition-all cursor-pointer flex flex-col gap-0.5 ${isCurrent
-                      ? 'bg-amber-400/10 border-amber-400/50 text-white shadow-xs'
-                      : 'bg-zinc-900/50 border-zinc-800 text-zinc-300 hover:bg-zinc-850 hover:text-white'
+                  className={`w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer flex flex-col gap-0.5 ${isCurrent
+                      ? 'bg-emerald-200/10 border-emerald-200/30 text-white'
+                      : 'bg-white/[0.02] border-white/[0.07] text-zinc-300 hover:bg-white/[0.05] hover:text-white'
                     }`}
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <span className="font-bold text-[11px] line-clamp-1">{course.name}</span>
+                    <span className="font-medium text-[11px] line-clamp-1">{course.name}</span>
                     {course.hasActiveRoadmap ? (
-                      <span className="shrink-0 text-[9px] bg-amber-400 text-zinc-950 font-black px-1.5 py-0.2 rounded-full uppercase tracking-tighter">
+                      <span className="shrink-0 text-[9px] bg-white/[0.08] text-emerald-200 border border-emerald-200/20 font-medium px-1.5 py-0.5 rounded-full">
                         Roadmap
                       </span>
                     ) : (
-                      <span className="shrink-0 text-[9px] text-zinc-500 font-medium">
+                      <span className="shrink-0 text-[9px] text-zinc-500">
                         {course.credits} cr
                       </span>
                     )}
                   </div>
-                  <div className="flex items-center justify-between text-[10px] text-zinc-400">
-                    <span className="font-mono text-zinc-500">{course.code}</span>
+                  <div className="flex items-center justify-between text-[10px] text-zinc-500">
+                    <span className="font-mono">{course.code}</span>
                     {isCurrent && (
-                      <span className="text-amber-400 font-bold flex items-center gap-0.5">
-                        <Check className="w-3 h-3 stroke-[3]" /> Activo
+                      <span className="text-emerald-200 font-medium flex items-center gap-0.5">
+                        <Check className="w-3 h-3" /> Activo
                       </span>
                     )}
                   </div>
@@ -131,83 +131,81 @@ export const RoadmapSidebar: React.FC<RoadmapSidebarProps> = ({
       <div className="flex flex-col gap-2">
         <button
           onClick={() => onSelectDocentes && onSelectDocentes()}
-          className="w-full flex items-center justify-center gap-2 bg-[#ffe500] hover:bg-amber-400 text-zinc-950 font-black py-2.5 px-3 rounded-lg text-xs shadow-sm transition-colors cursor-pointer text-center"
+          className="w-full flex items-center justify-center gap-2 bg-white hover:bg-zinc-200 text-zinc-950 font-medium py-2.5 px-3 rounded-full text-xs transition-colors cursor-pointer text-center"
         >
-          <span className="text-zinc-950 font-black">👨‍🏫</span>
           <span>Ver Cátedra y Docentes</span>
         </button>
 
         <button
           onClick={() => onSelectExamenes && onSelectExamenes()}
-          className="w-full flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-amber-300 border border-amber-400/40 font-bold py-2.5 px-3 rounded-lg text-xs shadow-sm transition-colors cursor-pointer text-center"
+          className="w-full flex items-center justify-center gap-2 bg-[#0d0f0d] hover:bg-white/[0.06] text-zinc-200 border border-white/[0.1] font-medium py-2.5 px-3 rounded-full text-xs transition-colors cursor-pointer text-center"
         >
-          <span>📸</span>
           <span>Galería de Exámenes Pasados</span>
         </button>
       </div>
 
-      {/* 3. Legend Box matching roadmap.sh screenshot */}
-      <div className="bg-[#181b22] border border-zinc-700/80 rounded-xl p-3.5 shadow-sm text-zinc-200">
-        <div className="text-[11px] font-bold text-zinc-400 mb-2.5 uppercase tracking-wider">
+      {/* 3. Legend Box */}
+      <div className="bg-[#0d0f0d] border border-white/[0.08] rounded-2xl p-4 text-zinc-200">
+        <div className="text-[10px] font-medium text-zinc-500 mb-2.5 uppercase tracking-wider">
           Leyenda del Roadmap
         </div>
-        <ul className="space-y-2.5 font-medium">
+        <ul className="space-y-2.5">
           <li className="flex items-center gap-2">
-            <span className="w-4 h-4 rounded-full bg-[#7c3aed] text-white flex items-center justify-center shrink-0">
-              <Check className="w-2.5 h-2.5 stroke-[3]" />
+            <span className="w-4 h-4 rounded-full bg-emerald-200/20 text-emerald-200 border border-emerald-200/30 flex items-center justify-center shrink-0">
+              <Check className="w-2.5 h-2.5" />
             </span>
-            <span>Recursos recomendados</span>
+            <span className="text-zinc-300">Recursos recomendados</span>
           </li>
           <li className="flex items-center gap-2">
-            <span className="w-4 h-4 rounded-full bg-[#16a34a] text-white flex items-center justify-center shrink-0">
-              <Check className="w-2.5 h-2.5 stroke-[3]" />
+            <span className="w-4 h-4 rounded-full bg-white/[0.08] text-white border border-white/[0.15] flex items-center justify-center shrink-0">
+              <Check className="w-2.5 h-2.5" />
             </span>
-            <span>Opciones de estudio</span>
+            <span className="text-zinc-300">Opciones de estudio</span>
           </li>
           <li className="flex items-center gap-2">
-            <span className="w-4 h-4 rounded-full bg-zinc-500 text-white flex items-center justify-center shrink-0">
-              <Check className="w-2.5 h-2.5 stroke-[3]" />
+            <span className="w-4 h-4 rounded-full bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0">
+              <Check className="w-2.5 h-2.5" />
             </span>
-            <span className="text-zinc-400">Order not strict on roadmap</span>
+            <span className="text-zinc-500">Orden flexible</span>
           </li>
         </ul>
       </div>
 
       {/* 4. Filter by importance pill buttons */}
-      <div className="bg-[#181b22] border border-zinc-700/80 rounded-xl p-3.5 shadow-sm">
-        <div className="text-[10px] uppercase font-bold text-zinc-400 mb-2 tracking-wider">
-          Filtrar Temas por Prioridad
+      <div className="bg-[#0d0f0d] border border-white/[0.08] rounded-2xl p-4">
+        <div className="text-[10px] uppercase font-medium text-zinc-500 mb-2.5 tracking-wider">
+          Filtrar por Prioridad
         </div>
         <div className="flex flex-wrap gap-1.5">
           <button
             onClick={() => onSelectImportance(null)}
-            className={`text-[11px] px-2.5 py-1 rounded font-semibold transition-all border cursor-pointer ${importanceFilter === null
-                ? 'bg-[#ffe500] text-zinc-950 border-[#ffe500] font-black'
-                : 'bg-zinc-900 text-zinc-300 border-zinc-700 hover:bg-zinc-800'
+            className={`text-[11px] px-3 py-1 rounded-full font-medium transition-all border cursor-pointer ${importanceFilter === null
+                ? 'bg-white text-zinc-950 border-white'
+                : 'bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:text-white'
               }`}
           >
             Todos
           </button>
           <button
             onClick={() => onSelectImportance(importanceFilter === 'Crítico' ? null : 'Crítico')}
-            className={`text-[11px] px-2.5 py-1 rounded font-semibold transition-all border cursor-pointer ${importanceFilter === 'Crítico'
-                ? 'bg-rose-600 text-white border-rose-600 font-bold'
-                : 'bg-zinc-900 text-zinc-300 border-zinc-700 hover:bg-zinc-800'
+            className={`text-[11px] px-3 py-1 rounded-full font-medium transition-all border cursor-pointer ${importanceFilter === 'Crítico'
+                ? 'bg-rose-300/20 text-rose-200 border-rose-200/30'
+                : 'bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:text-white'
               }`}
           >
-            Críticos (Exámenes)
+            Críticos
           </button>
         </div>
       </div>
 
       {/* 5. Practice Callout Card */}
-      <div className="bg-zinc-900/80 border border-zinc-800 rounded-xl p-3.5 text-zinc-300">
-        <p className="font-semibold text-xs leading-relaxed text-zinc-200 mb-3">
+      <div className="bg-[#0d0f0d] border border-white/[0.08] rounded-2xl p-4 text-zinc-300">
+        <p className="text-xs leading-relaxed text-zinc-400 mb-3">
           ¡La práctica hace al maestro! Resuelve problemas para consolidar los temas.
         </p>
         <button
           onClick={() => onOpenExercises && onOpenExercises()}
-          className="w-full bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-bold py-2 px-3 rounded-lg text-xs transition-colors cursor-pointer text-center border border-zinc-700"
+          className="w-full bg-white/[0.05] hover:bg-white/[0.1] text-zinc-200 font-medium py-2 px-3 rounded-full text-xs transition-colors cursor-pointer text-center border border-white/[0.1]"
         >
           Ejercicios Prácticos
         </button>

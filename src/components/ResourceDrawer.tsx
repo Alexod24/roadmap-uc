@@ -41,12 +41,14 @@ export const ResourceDrawer: React.FC<ResourceDrawerProps> = ({
   initialTab = 'resources',
 }) => {
   const [activeTab, setActiveTab] = useState<'resources' | 'ai_tutor'>(initialTab);
-
-  React.useEffect(() => {
+  const [prevSyncKey, setPrevSyncKey] = useState(`${isOpen}:${initialTab}`);
+  const currentSyncKey = `${isOpen}:${initialTab}`;
+  if (currentSyncKey !== prevSyncKey) {
+    setPrevSyncKey(currentSyncKey);
     if (initialTab) {
       setActiveTab(initialTab);
     }
-  }, [initialTab, isOpen]);
+  }
   const [userPrompt, setUserPrompt] = useState('');
   const [aiChat, setAiChat] = useState<Array<{ role: 'user' | 'assistant'; text: string }>>([]);
   const [upvotedIds, setUpvotedIds] = useState<Set<string>>(new Set());

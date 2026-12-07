@@ -53,42 +53,42 @@ export const RoadmapTopNav: React.FC<RoadmapTopNavProps> = ({
   const percent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
 
   return (
-    <header className="w-full bg-[#12151a] border-b border-zinc-800 text-zinc-100">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
-        {/* Main Title Header matching roadmap.sh */}
-        <div className="mb-4">
-          <div className="flex flex-wrap items-center gap-2 mb-1.5">
+    <header className="w-full bg-[#080908] border-b border-white/[0.06] text-zinc-100">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-5">
+        {/* Main Title Header */}
+        <div className="mb-5">
+          <div className="flex flex-wrap items-center gap-2 mb-2.5">
             {careerName && (
-              <span className="text-[11px] font-bold uppercase tracking-wider text-blue-400 bg-blue-500/10 px-2.5 py-0.5 rounded-full border border-blue-500/20">
+              <span className="text-[11px] font-medium text-zinc-300 bg-white/[0.05] px-3 py-0.5 rounded-full border border-white/[0.1]">
                 {careerName}
               </span>
             )}
             {cycleName && (
-              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/20">
+              <span className="text-[11px] font-medium text-emerald-200 bg-emerald-300/10 px-3 py-0.5 rounded-full border border-emerald-200/20">
                 {cycleName}
               </span>
             )}
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-medium text-white tracking-tight">
             {courseName || 'Matemática Discreta II'}
           </h1>
-          <p className="text-zinc-400 text-sm sm:text-base mt-2 font-medium">
-            Guía paso a paso y ruta académica oficial para {courseName || 'Matemática Discreta II'} en 2026
+          <p className="text-zinc-400 text-xs sm:text-sm mt-2 max-w-2xl">
+            Guía paso a paso y ruta académica oficial para {courseName || 'Matemática Discreta II'} en 2026.
           </p>
         </div>
 
-        {/* Action Row: [📋 Temario] [☑️ Ejercicios] [🎓 Tutor IA] [👨‍🏫 Docentes] ... [↑ Personalize] */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 pb-4">
-          <div className="flex items-center gap-1.5 sm:gap-2">
+        {/* Action Row */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1 pb-4">
+          <div className="flex flex-wrap items-center gap-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] p-1">
             <button
               onClick={() => onSelectTab && onSelectTab('temario')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-colors cursor-pointer border ${
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === 'temario'
-                  ? 'bg-[#ffe500] text-zinc-950 border-[#ffe500] font-black shadow-xs'
-                  : 'text-zinc-300 border-zinc-700 bg-zinc-900/80 hover:bg-zinc-800 hover:text-white'
+                  ? 'bg-white text-zinc-950'
+                  : 'text-zinc-400 hover:text-white'
               }`}
             >
-              <FileText className="w-4 h-4" />
+              <FileText className="w-3.5 h-3.5" />
               <span>Temario</span>
             </button>
 
@@ -97,13 +97,13 @@ export const RoadmapTopNav: React.FC<RoadmapTopNavProps> = ({
                 if (onSelectTab) onSelectTab('ejercicios');
                 if (onOpenExercises) onOpenExercises();
               }}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-colors cursor-pointer border ${
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === 'ejercicios'
-                  ? 'bg-[#ffe500] text-zinc-950 border-[#ffe500] font-black shadow-xs'
-                  : 'text-zinc-300 border-zinc-700 bg-zinc-900/80 hover:bg-zinc-800 hover:text-white'
+                  ? 'bg-white text-zinc-950'
+                  : 'text-zinc-400 hover:text-white'
               }`}
             >
-              <CheckSquare className="w-4 h-4" />
+              <CheckSquare className="w-3.5 h-3.5" />
               <span>Ejercicios</span>
             </button>
 
@@ -112,53 +112,47 @@ export const RoadmapTopNav: React.FC<RoadmapTopNavProps> = ({
                 if (onSelectTab) onSelectTab('tutor');
                 if (onOpenTutor) onOpenTutor();
               }}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-colors cursor-pointer border ${
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === 'tutor'
-                  ? 'bg-[#ffe500] text-zinc-950 border-[#ffe500] font-black shadow-xs'
-                  : 'text-zinc-300 border-zinc-700 bg-zinc-900/80 hover:bg-zinc-800 hover:text-white'
+                  ? 'bg-white text-zinc-950'
+                  : 'text-zinc-400 hover:text-white'
               }`}
             >
-              <GraduationCap className="w-4 h-4 text-amber-400" />
+              <GraduationCap className="w-3.5 h-3.5" />
               <span>Tutor IA</span>
             </button>
 
             <button
               onClick={() => onSelectTab && onSelectTab('docentes')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-colors cursor-pointer border ${
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === 'docentes'
-                  ? 'bg-[#ffe500] text-zinc-950 border-[#ffe500] font-black shadow-xs'
-                  : 'text-zinc-300 border-zinc-700 bg-zinc-900/80 hover:bg-zinc-800 hover:text-white'
+                  ? 'bg-white text-zinc-950'
+                  : 'text-zinc-400 hover:text-white'
               }`}
             >
-              <Users className="w-4 h-4 text-blue-400" />
+              <Users className="w-3.5 h-3.5" />
               <span>Docentes</span>
-              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-blue-950 text-blue-300 border border-blue-800">
-                Cátedra
-              </span>
             </button>
 
             <button
               onClick={() => onSelectTab && onSelectTab('examenes')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-colors cursor-pointer border ${
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === 'examenes'
-                  ? 'bg-[#ffe500] text-zinc-950 border-[#ffe500] font-black shadow-xs'
-                  : 'text-zinc-300 border-zinc-700 bg-zinc-900/80 hover:bg-zinc-800 hover:text-white'
+                  ? 'bg-white text-zinc-950'
+                  : 'text-zinc-400 hover:text-white'
               }`}
             >
-              <ImageIcon className="w-4 h-4 text-amber-400" />
+              <ImageIcon className="w-3.5 h-3.5" />
               <span>Exámenes Pasados</span>
-              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-amber-950 text-amber-300 border border-amber-800">
-                Galería
-              </span>
             </button>
           </div>
 
           <div className="flex items-center gap-4">
-            <div className="hidden sm:flex items-center gap-2 text-xs text-zinc-400 font-medium">
-              <span>Progreso: <strong className="text-white">{completedCount}/{totalCount}</strong> ({percent}%)</span>
-              <div className="w-16 bg-zinc-800 h-2 rounded-full overflow-hidden border border-zinc-700">
+            <div className="hidden sm:flex items-center gap-2.5 text-xs text-zinc-400">
+              <span>Progreso: <strong className="text-white font-medium">{completedCount}/{totalCount}</strong> ({percent}%)</span>
+              <div className="w-20 bg-white/[0.06] h-1.5 rounded-full overflow-hidden border border-white/[0.08]">
                 <div
-                  className="bg-emerald-500 h-full transition-all duration-300"
+                  className="bg-emerald-300 h-full transition-all duration-300"
                   style={{ width: `${percent}%` }}
                 />
               </div>
@@ -168,58 +162,57 @@ export const RoadmapTopNav: React.FC<RoadmapTopNavProps> = ({
               onClick={() => {
                 alert('Modo personalizado activado: puedes filtrar hitos de evaluación específicos.');
               }}
-              className="flex items-center gap-1 text-xs text-zinc-400 hover:text-white font-medium cursor-pointer"
+              className="text-xs text-zinc-400 hover:text-white transition-colors cursor-pointer"
             >
-              <span>↑ Personalize</span>
+              ↑ Personalizar
             </button>
           </div>
         </div>
 
-        {/* Dark Cream / Yellow Notification Banner */}
-        <div className="bg-[#181b22] border border-amber-500/40 rounded-lg px-4 py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm text-zinc-200 shadow-sm mb-3">
-          <div className="flex items-center gap-2">
-            <UserCheck className="w-4 h-4 text-amber-400 shrink-0" />
+        {/* Minimalist Editorial Notification Banner */}
+        <div className="bg-[radial-gradient(ellipse_at_left,rgba(130,170,135,0.12),transparent_60%),#0d0f0d] border border-white/[0.08] rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-xs text-zinc-300 mb-3">
+          <div className="flex items-center gap-2.5">
+            <UserCheck className="w-4 h-4 text-emerald-200 shrink-0" />
             <span>
-              Join <strong className="text-white">148.164+</strong> others tracking their progress on this roadmap
+              Guarda tu progreso automáticamente mientras avanzas por cada unidad del curso.
             </span>
           </div>
 
           <button
             onClick={() => {
               setIsSignedUp(true);
-              alert('¡Progreso guardado automáticamente en tu navegador!');
             }}
-            className={`text-xs px-3.5 py-1.5 rounded-full font-bold transition-all cursor-pointer shrink-0 ${
+            className={`text-xs px-4 py-1.5 rounded-full font-medium transition-all cursor-pointer shrink-0 ${
               isSignedUp
-                ? 'bg-emerald-600 text-white'
-                : 'bg-[#ffe500] hover:bg-amber-400 text-zinc-950 font-black shadow-xs'
+                ? 'bg-emerald-300/20 text-emerald-200 border border-emerald-200/30'
+                : 'bg-white hover:bg-zinc-200 text-zinc-950'
             }`}
           >
-            {isSignedUp ? '✓ Activo' : 'Sign up free'}
+            {isSignedUp ? '✓ Sincronizado' : 'Activar guardado'}
           </button>
         </div>
 
-        {/* Collapsible Accordion: "¿A qué nos referimos con este curso?" */}
-        <div className="border border-zinc-800 rounded-lg overflow-hidden bg-[#15181f] shadow-xs">
+        {/* Collapsible Accordion */}
+        <div className="border border-white/[0.08] rounded-2xl overflow-hidden bg-[#0d0f0d]">
           <button
             onClick={() => setIsAccordionOpen(!isAccordionOpen)}
-            className="w-full px-4 py-3 text-left flex items-center justify-between text-xs sm:text-sm font-semibold text-zinc-200 hover:bg-zinc-800/80 transition-colors"
+            className="w-full px-4 py-3 text-left flex items-center justify-between text-xs font-medium text-zinc-300 hover:bg-white/[0.03] transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-2">
-              <Info className="w-4 h-4 text-amber-400" />
+              <Info className="w-4 h-4 text-emerald-200" />
               <span>¿A qué nos referimos con {courseName || 'este curso'}?</span>
             </div>
             {isAccordionOpen ? (
-              <ChevronUp className="w-4 h-4 text-zinc-400" />
+              <ChevronUp className="w-4 h-4 text-zinc-500" />
             ) : (
-              <ChevronDown className="w-4 h-4 text-zinc-400" />
+              <ChevronDown className="w-4 h-4 text-zinc-500" />
             )}
           </button>
 
           {isAccordionOpen && (
-            <div className="px-4 pb-4 pt-1 text-xs sm:text-sm text-zinc-300 space-y-2 border-t border-zinc-800 bg-[#12151a]">
+            <div className="px-4 pb-4 pt-2 text-xs text-zinc-400 space-y-2 border-t border-white/[0.06] bg-[#0a0c0a]">
               <p>
-                <strong className="text-white">{courseName || 'Esta asignatura'}</strong> en la Universidad Continental forma parte fundamental del plan de estudios de <strong className="text-amber-300">{careerName || 'Ingeniería de Sistemas e Informática'}</strong> ({cycleName || 'Ciclo Académico'}).
+                <strong className="text-white font-medium">{courseName || 'Esta asignatura'}</strong> en la Universidad Continental forma parte fundamental del plan de estudios de <strong className="text-emerald-200 font-medium">{careerName || 'Ingeniería de Sistemas e Informática'}</strong> ({cycleName || 'Ciclo Académico'}).
               </p>
               <p>
                 El temario oficial se estructura en unidades de aprendizaje secuenciales, cubriendo desde los fundamentos esenciales y conceptos de primer principio hasta casos de aplicación real evaluados en los consolidados y exámenes semestrales.
@@ -231,10 +224,10 @@ export const RoadmapTopNav: React.FC<RoadmapTopNavProps> = ({
                     <button
                       key={m.code}
                       onClick={() => onSelectMilestone(isSelected ? null : m.code)}
-                      className={`text-[11px] px-2.5 py-1 rounded font-bold transition-all border ${
+                      className={`text-[11px] px-3 py-1 rounded-full font-medium transition-all border cursor-pointer ${
                         isSelected
-                          ? 'bg-[#ffe500] text-zinc-950 border-[#ffe500]'
-                          : 'bg-zinc-900 text-zinc-300 border-zinc-700 hover:bg-zinc-800'
+                          ? 'bg-white text-zinc-950 border-white'
+                          : 'bg-white/[0.04] text-zinc-300 border-white/[0.09] hover:bg-white/[0.08]'
                       }`}
                     >
                       Hito {m.code} ({m.weight_percentage}%)

@@ -38,17 +38,19 @@ export default function Home() {
 
   // Load progress from localStorage
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
-          setCompletedNodeIds(new Set(parsed));
+    queueMicrotask(() => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            setCompletedNodeIds(new Set(parsed));
+          }
         }
+      } catch (e) {
+        console.error('Error loading progress:', e);
       }
-    } catch (e) {
-      console.error('Error loading progress:', e);
-    }
+    });
   }, []);
 
   // Save progress
@@ -211,35 +213,47 @@ export default function Home() {
   });
 
   return (
-    <div className="min-h-screen bg-[#0d0f12] dark:bg-[#0d0f12] text-zinc-100 dark:text-zinc-100 flex flex-col font-sans transition-colors">
-      {/* 1. Persistent Top Global Navigation Bar (Universidad Continental) */}
-      <GlobalNavbar
-        currentView={currentView}
-        currentCareerId={selectedCareerId}
-        currentCourseName={activeCourse?.name || 'Matemática Discreta II'}
-        onNavigateToCareers={handleNavigateToCareers}
-        onSelectCourse={handleSelectCourse}
-        onOpenTutor={handleOpenTutor}
-        onOpenDocentes={() => {
-          setCurrentView('course_roadmap');
-          setActiveNavTab('docentes');
-        }}
-      />
+    <div className="min-h-screen bg-[#080908] text-zinc-100 flex flex-col font-sans transition-colors">
+      {/* 1. Persistent Top Global Navigation Bar (Course Roadmap View) */}
+      {currentView !== 'careers_home' && (
+        <GlobalNavbar
+          currentView={currentView}
+          currentCareerId={selectedCareerId}
+          currentCourseName={activeCourse?.name || 'Matemática Discreta II'}
+          onNavigateToCareers={handleNavigateToCareers}
+          onSelectCourse={handleSelectCourse}
+          onOpenTutor={handleOpenTutor}
+          onOpenDocentes={() => {
+            setCurrentView('course_roadmap');
+            setActiveNavTab('docentes');
+          }}
+        />
+      )}
 
       {/* 2. Main View: Careers Directory OR Course Roadmap Flow */}
       {currentView === 'careers_home' ? (
-        <CareersHomeView onSelectCourse={handleSelectCourse} />
+        <CareersHomeView
+          onSelectCourse={handleSelectCourse}
+          onOpenDocentes={() => {
+            setCurrentView('course_roadmap');
+            setActiveNavTab('docentes');
+          }}
+          onOpenExams={() => {
+            setCurrentView('course_roadmap');
+            setActiveNavTab('examenes');
+          }}
+        />
       ) : (
         <div className="flex-1 flex flex-col">
-          {/* Top Banner Navigation matching roadmap.sh */}
-          <div className="bg-[#12151a] border-b border-zinc-800">
-            {/* Breadcrumb row to jump back to Careers */}
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-3">
+          {/* Top Banner Navigation */}
+          <div className="bg-[#080908] border-b border-white/[0.06]">
+            {/* Breadcrumb row to jump back */}
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-4">
               <button
                 onClick={handleNavigateToCareers}
-                className="text-xs text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="text-xs text-zinc-400 hover:text-white font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
               >
-                <span>← Volver a Explorar Carreras</span>
+                <span>← Volver al inicio y docentes</span>
               </button>
             </div>
 
@@ -313,7 +327,7 @@ export default function Home() {
               </div>
 
               {/* Center Main Content Area: Roadmap Visual Flowchart OR Professors Section OR Past Exams Gallery OR Dynamic Syllabus Flowchart */}
-              <main className="flex-1 w-full min-w-0 bg-[#12151a] border border-zinc-800 rounded-xl shadow-lg overflow-hidden">
+              <main className="flex-1 w-full min-w-0 bg-[#0d0f0d] border border-white/[0.08] rounded-2xl shadow-lg overflow-hidden">
                 {activeNavTab === 'docentes' ? (
                   <ProfessorsSection
                     professors={currentCourseRoadmap.professors || []}
@@ -367,20 +381,22 @@ export default function Home() {
         </div>
       )}
 
-      {/* Global Minimalistic Footer */}
-      <footer className="border-t border-zinc-800 bg-[#12151a] py-6 text-center text-xs text-zinc-400 mt-auto">
-        <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <span>
-            Universidad Continental • Portal de Rutas de Estudio y Roadmaps Académicos 2026
-          </span>
-          <button
-            onClick={handleNavigateToCareers}
-            className="text-amber-400 font-bold hover:underline cursor-pointer"
-          >
-            Explorar todas las Carreras Universitarias
-          </button>
-        </div>
-      </footer>
+      {/* Global Minimalistic Footer (Course Roadmap View) */}
+      {currentView !== 'careers_home' && (
+        <footer className="border-t border-white/[0.08] bg-[#080908] py-6 text-center text-xs text-zinc-400 mt-auto">
+          <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span>
+              roadmap<span className="font-serif italic text-zinc-300">.uc</span> · Universidad Continental 2026
+            </span>
+            <button
+              onClick={handleNavigateToCareers}
+              className="px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-zinc-200 font-medium transition-colors cursor-pointer"
+            >
+              Volver a Docentes y Carreras
+            </button>
+          </div>
+        </footer>
+      )}
     </div>
   );
 }

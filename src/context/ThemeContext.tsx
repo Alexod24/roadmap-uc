@@ -24,18 +24,20 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY) as Theme | null;
-      if (saved === 'light' || saved === 'dark') {
-        setThemeState(saved);
-      } else {
-        // Default to dark as requested
+    queueMicrotask(() => {
+      try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY) as Theme | null;
+        if (saved === 'light' || saved === 'dark') {
+          setThemeState(saved);
+        } else {
+          // Default to dark as requested
+          setThemeState('dark');
+        }
+      } catch {
         setThemeState('dark');
       }
-    } catch {
-      setThemeState('dark');
-    }
-    setMounted(true);
+      setMounted(true);
+    });
   }, []);
 
   useEffect(() => {
