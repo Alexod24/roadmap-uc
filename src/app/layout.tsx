@@ -20,8 +20,9 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Roadmap Académico: Matemática Discreta 2 | Universidad Continental",
-  description: "Roadmap táctico de supervivencia y excelencia académica para Matemática Discreta 2 (UC). Enfoque 80/20, primeros principios, trampas típicas y preparación de hitos evaluativos C1, EP, C2 y EF.",
+  title: "Roadmap UC — Tier List de Docentes y Rutas Académicas | Universidad Continental",
+  description:
+    "Tier List colaborativo de docentes de la Universidad Continental, reseñas reales (dificultad y plagio), rutas de estudio paso a paso y exámenes pasados.",
 };
 
 import { ThemeProvider } from "@/context/ThemeContext";

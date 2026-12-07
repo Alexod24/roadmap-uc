@@ -41,15 +41,6 @@ interface CareersHomeViewProps {
 
 const STORAGE_KEY = 'roadmap_uc_professors_tierlist_v3';
 
-const TILE_GRADIENTS = [
-  'from-[#18261c] via-[#0e1410] to-[#090b09]',
-  'from-[#161c26] via-[#0d1016] to-[#08090c]',
-  'from-[#231d16] via-[#14110d] to-[#090807]',
-  'from-[#1d1824] via-[#110e15] to-[#08070a]',
-  'from-[#162422] via-[#0d1413] to-[#080a0a]',
-  'from-[#24191c] via-[#140e10] to-[#090708]',
-];
-
 const TIER_ORDER: Record<ProfessorTier, number> = { S: 0, A: 1, B: 2, C: 3 };
 
 const TIER_META: Record<
@@ -229,6 +220,7 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
 
   // Filters
   const [selectedCareer, setSelectedCareer] = useState<string>('all');
+  const [selectedCourse, setSelectedCourse] = useState<string>('all');
   const [selectedSeniority, setSelectedSeniority] = useState<'all' | ProfessorSeniority>('all');
   const [selectedTier, setSelectedTier] = useState<'all' | ProfessorTier>('all');
   const [selectedDifficulty, setSelectedDifficulty] = useState<'all' | ProfessorDifficulty>('all');
@@ -297,11 +289,14 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
   };
 
   const careersList = ['all', ...Array.from(new Set(professors.map((p) => p.career)))];
+  const coursesList = ['all', ...Array.from(new Set(professors.flatMap((p) => p.courses)))];
   const campusesList = ['all', ...Array.from(new Set(professors.map((p) => p.campus)))];
 
   const filteredProfessors = professors
     .filter((prof) => {
       const matchesCareer = selectedCareer === 'all' || prof.career === selectedCareer;
+      const matchesCourse =
+        selectedCourse === 'all' || prof.courses.includes(selectedCourse);
       const matchesSeniority =
         selectedSeniority === 'all' || prof.seniority === selectedSeniority;
       const matchesTier = selectedTier === 'all' || prof.tier === selectedTier;
@@ -323,6 +318,7 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
 
       return (
         matchesCareer &&
+        matchesCourse &&
         matchesSeniority &&
         matchesTier &&
         matchesDiff &&
@@ -341,6 +337,7 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
 
   const resetFilters = () => {
     setSelectedCareer('all');
+    setSelectedCourse('all');
     setSelectedSeniority('all');
     setSelectedTier('all');
     setSelectedDifficulty('all');
@@ -368,19 +365,9 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
     { prof: carouselPool[nextIndex], position: 'right' as const },
   ];
 
-  const mosaicItems = professors.flatMap((prof) =>
-    prof.reviews.map((rev) => ({
-      prof,
-      review: rev,
-    }))
-  );
-  const paddedMosaic =
-    mosaicItems.length >= 18
-      ? mosaicItems
-      : [...mosaicItems, ...mosaicItems, ...mosaicItems].slice(0, 18);
-  const row1 = paddedMosaic.slice(0, 6);
-  const row2 = paddedMosaic.slice(6, 12);
-  const row3 = paddedMosaic.slice(12, 18);
+  const row1 = professors;
+  const row2 = [...professors.slice(3), ...professors.slice(0, 3)];
+  const row3 = [...professors.slice(5), ...professors.slice(0, 5)];
 
   const openProfessorModal = (prof: TierListProfessor, openForm = false) => {
     setPreviousView(viewMode === 'directory' ? 'directory' : 'landing');
@@ -841,13 +828,13 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
           </section>
           </RevealOnScroll>
 
-          {/* Multi-Row Visual Mosaic of Student Tips & Photos (Animated Marquee) */}
+          {/* Multi-Row Visual Photo Mosaic (Artfolio Full-Bleed Style) */}
           <RevealOnScroll delayMs={100}>
           <section id="consejos" className="relative z-10 py-10 overflow-hidden">
             <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-40 bg-gradient-to-r from-[#080908] via-[#080908]/85 to-transparent z-20" />
             <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-40 bg-gradient-to-l from-[#080908] via-[#080908]/85 to-transparent z-20" />
 
-            <div className="space-y-4">
+            <div className="space-y-3.5">
               {[row1, row2, row3].map((row, rowIdx) => {
                 const marqueeItems = [...row, ...row];
                 return (
@@ -857,44 +844,33 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
                         rowIdx % 2 === 0 ? 'animate-marquee-left' : 'animate-marquee-right'
                       }`}
                     >
-                      {marqueeItems.map((item, idx) => {
-                        const gradient =
-                          TILE_GRADIENTS[(rowIdx * 6 + idx) % TILE_GRADIENTS.length];
-                        return (
-                          <button
-                            key={`${item.prof.id}-${item.review.id}-${idx}`}
-                            onClick={() => openProfessorModal(item.prof)}
-                            className={`group relative w-44 h-44 sm:w-48 sm:h-48 rounded-2xl bg-gradient-to-br ${gradient} border border-white/[0.08] hover:border-emerald-200/30 p-3.5 flex flex-col justify-between text-left shrink-0 overflow-hidden transition-all duration-300 hover:-translate-y-1 cursor-pointer`}
-                          >
-                            <div className="pointer-events-none absolute inset-0 opacity-20 bg-[radial-gradient(rgba(255,255,255,0.18)_1px,transparent_1px)] [background-size:14px_14px]" />
+                      {marqueeItems.map((prof, idx) => (
+                        <button
+                          key={`${prof.id}-${rowIdx}-${idx}`}
+                          onClick={() => openProfessorModal(prof)}
+                          className="group relative w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden border border-white/[0.1] hover:border-emerald-200/35 bg-[#0e110e] shrink-0 transition-all duration-300 cursor-pointer"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={prof.avatarUrl}
+                            alt={prof.full_name}
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
 
-                            <div className="relative z-10 flex items-center justify-between gap-2">
-                              <div className="flex items-center gap-2 min-w-0">
-                                <ProfessorAvatar prof={item.prof} sizeClass="w-7 h-7" />
-                                <span className="text-[10px] font-medium text-emerald-200/90 bg-black/40 border border-white/[0.08] px-2 py-0.5 rounded-full">
-                                  Tier {item.prof.tier}
-                                </span>
-                              </div>
-                              <span className="text-[10px] text-zinc-400">
-                                {item.review.difficulty}
-                              </span>
-                            </div>
-
-                            <p className="relative z-10 text-[11px] text-zinc-300 leading-snug line-clamp-3">
-                              &ldquo;{item.review.comment}&rdquo;
-                            </p>
-
-                            <div className="relative z-10 flex items-center justify-between text-[10px] text-zinc-500">
-                              <span className="truncate max-w-[105px] text-zinc-300 font-medium">
-                                {item.review.course}
-                              </span>
-                              <span>
-                                {item.review.allowsPlagiarism ? 'Plagio: Sí' : 'Plagio: No'}
-                              </span>
-                            </div>
-                          </button>
-                        );
-                      })}
+                          {/* Subtle hover caption */}
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 text-left">
+                            <span className="text-[10px] font-medium text-emerald-200">
+                              Tier {prof.tier} · {prof.difficulty}
+                            </span>
+                            <span className="text-xs font-medium text-white truncate">
+                              {prof.full_name}
+                            </span>
+                            <span className="text-[10px] text-zinc-300 truncate">
+                              {prof.courses[0]}
+                            </span>
+                          </div>
+                        </button>
+                      ))}
                     </div>
                   </div>
                 );
@@ -1010,7 +986,25 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
               )}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
+              {/* Subject / Course Selector */}
+              <select
+                value={selectedCourse}
+                onChange={(e) => setSelectedCourse(e.target.value)}
+                aria-label="Filtrar por asignatura"
+                className={`px-4 py-3 rounded-full text-xs font-medium border transition-colors cursor-pointer focus:outline-none max-w-[230px] ${
+                  selectedCourse !== 'all'
+                    ? 'bg-emerald-200/15 text-emerald-100 border-emerald-200/30'
+                    : 'bg-[#0d0f0d] text-zinc-300 border-white/[0.1] hover:border-white/25'
+                }`}
+              >
+                {coursesList.map((course) => (
+                  <option key={course} value={course} className="bg-[#0d0f0d] text-white">
+                    {course === 'all' ? 'Asignatura: Todas' : course}
+                  </option>
+                ))}
+              </select>
+
               <button
                 onClick={() => setShowMoreFilters((prev) => !prev)}
                 className={`px-4 py-3 rounded-full text-xs font-medium border transition-colors cursor-pointer flex items-center gap-2 ${
@@ -1062,6 +1056,7 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
                 plagiarismFilter === 'all' &&
                 selectedSeniority === 'all' &&
                 selectedCareer === 'all' &&
+                selectedCourse === 'all' &&
                 selectedCampus === 'all'
                   ? 'bg-white text-zinc-950 border-white'
                   : 'bg-white/[0.03] text-zinc-400 border-white/[0.08] hover:text-white'
@@ -1207,6 +1202,7 @@ export const CareersHomeView: React.FC<CareersHomeViewProps> = ({
               plagiarismFilter !== 'all' ||
               selectedSeniority !== 'all' ||
               selectedCareer !== 'all' ||
+              selectedCourse !== 'all' ||
               selectedCampus !== 'all' ||
               searchQuery.trim() !== '') && (
               <button
